@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TallerFlow O&G — Puentes, Pulgadas Equivalentes, END, Válvulas y Reparación</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Si se abre fuera del panel de Antigravity (ej. navegador directo o Netlify),
+    // aplicamos tokens de tema equivalentes por JS sin declarar :root en CSS.
+    (function initStandaloneThemeFallback() {
+      const root = document.documentElement;
+      const computedBg = getComputedStyle(root).getPropertyValue('--background').trim();
+      if (!computedBg) {
+        window.__isStandaloneDemo = true;
+        const applyPalette = (mode) => {
+          const dark = {
+            '--background': '#0b1120',
+            '--content': '#0f172a',
+            '--card': '#131c31',
+            '--sidebar': '#0f172a',
+            '--border': '#23304d',
+            '--foreground': '#f1f5f9',
+            '--muted-foreground': '#94a3b8',
+            '--placeholder': '#64748b',
+            '--primary': '#0ea5e9',
+            '--primary-foreground': '#ffffff',
+            '--secondary': '#1e293b',
+            '--secondary-foreground': '#e2e8f0',
+            '--accent': '#1e293b'
+          };
+          const light = {
+            '--background': '#f1f5f9',
+            '--content': '#ffffff',
+            '--card': '#ffffff',
+            '--sidebar': '#f8fafc',
+            '--border': '#cbd5e1',
+            '--foreground': '#0f172a',
+            '--muted-foreground': '#475569',
+            '--placeholder': '#94a3b8',
+            '--primary': '#0284c7',
+            '--primary-foreground': '#ffffff',
+            '--secondary': '#e2e8f0',
+            '--secondary-foreground': '#1e293b',
+            '--accent': '#e0f2fe'
+          };
+          const palette = mode === 'light' ? light : dark;
+          Object.entries(palette).forEach(([k, v]) => root.style.setProperty(k, v));
+          root.dataset.standaloneMode = mode;
+        };
+        applyPalette('dark');
+        window.__toggleStandaloneTheme = () => {
+          const next = root.dataset.standaloneMode === 'dark' ? 'light' : 'dark';
+          applyPalette(next);
+          const btn = document.getElementById('standalone-theme-btn');
+          if (btn) btn.textContent = next === 'dark' ? 'Tema Claro' : 'Tema Oscuro';
+        };
+      }
+    })();
+  </script>
+  <style>
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes pulseBorder {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .ai-scanning {
+      animation: pulseBorder 1.1s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-6">
+  <div class="max-w-7xl mx-auto space-y-5">
+
+    <!-- TOP HEADER -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 md:p-5 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg md:text-xl font-bold tracking-tight text-[var(--foreground)]">TallerFlow O&G</h1>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-500 border border-sky-500/30">Demo Técnica PyME</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Metalúrgica Modelo S.R.L.</span>
+            </div>
+            <p class="text-xs md:text-sm text-[var(--muted-foreground)] mt-0.5">
+              Puentes (Pulg. Directas y Equivalentes), Configurador END (% RX/UT/LP/PM), PCP Horas Hombre, Válvulas Nuevas y Reparación c/ Fotos
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="openAiAssistant()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            Asistente IA Documental
+          </button>
+          <button onclick="resetDemo()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs md:text-sm font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Resetear Demo
+          </button>
+          <button id="standalone-theme-btn" onclick="window.__toggleStandaloneTheme && window.__toggleStandaloneTheme()" class="hidden px-3 py-2 rounded-xl text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+            Tema Claro
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS (4 MÓDULOS) -->
+      <nav class="mt-4 pt-4 border-t border-[var(--border)] flex flex-wrap gap-2" aria-label="Módulos principales">
+        <button id="tab-btn-puentes" onclick="switchTab('puentes')" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>1. Puentes de Producción</span>
+          <span id="nav-badge-puentes" class="px-2 py-0.5 rounded-full text-xs font-bold tabular-nums">2/5 OK</span>
+        </button>
+        <button id="tab-btn-horas" onclick="switchTab('horas')" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>2. Horas Hombre & PCP</span>
+          <span id="nav-badge-horas" class="px-2 py-0.5 rounded-full text-xs font-bold tabular-nums">342 HH</span>
+        </button>
+        <button id="tab-btn-valvulas" onclick="switchTab('valvulas')" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span>3. Válvulas Nuevas</span>
+          <span id="nav-badge-valvulas" class="px-2 py-0.5 rounded-full text-xs font-bold tabular-nums">VAL-101</span>
+        </button>
+        <button id="tab-btn-reparacion" onclick="switchTab('reparacion')" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>4. Reparación Válvulas (Fotos)</span>
+          <span id="nav-badge-reparacion" class="px-2 py-0.5 rounded-full text-xs font-bold tabular-nums">OR-089</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="main-content" class="space-y-5"></main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <div>
+        <strong>Modo Interactivo:</strong> Configurá % de END (RX/UT/LP/PM), editá juntas individuales, recalculá pulgadas equivalentes, cargá HH o subí fotos reales en Reparación de Válvulas.
+      </div>
+      <div class="font-medium text-[var(--foreground)] shrink-0">
+        Ingeniería Industrial · PCP & Soldadura Nivel II · ISO 9001
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL / DRAWER: DOCUMENTACIÓN DEL TRAMO -->
+  <div id="doc-drawer-backdrop" class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm flex justify-end">
+    <div id="doc-drawer-panel" class="w-full max-w-2xl bg-[var(--card)] text-[var(--foreground)] border-l border-[var(--border)] h-full overflow-y-auto p-5 md:p-6 space-y-5 shadow-2xl"></div>
+  </div>
+
+  <!-- MODAL: CONFIGURADOR DE END (%) Y MAPA DE JUNTAS -->
+  <div id="end-modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="end-modal-panel" class="w-full max-w-4xl bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-5 md:p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- MODAL: ASISTENTE IA DOCUMENTAL -->
+  <div id="ai-modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="ai-modal-panel" class="w-full max-w-2xl bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-5 md:p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- MODAL: ÍNDICE DATA BOOK CONSOLIDADO -->
+  <div id="databook-modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="databook-modal-panel" class="w-full max-w-2xl bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-5 md:p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- MODAL: INFORME FOTOGRÁFICO ANTES / DESPUÉS (REPARACIÓN VÁLVULAS) -->
+  <div id="repair-report-modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="repair-report-modal-panel" class="w-full max-w-4xl bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-5 md:p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-md w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script>
+    // =========================================================================
+    // 1. GENERADOR DE JUNTAS Y DATOS INICIALES REALISTAS
+    // =========================================================================
+    const STATUS_CYCLE = ['Pendiente', 'En Curso', 'Aprobado'];
+    const JOINT_END_CYCLE = ['N/A', 'Pendiente', 'Aprobado', 'Rechazo/Reparación'];
+
+    function buildJoints(count, weldedCount, diametro, defaultSoldador, endConfig) {
+      const joints = [];
+      const reqRx = Math.ceil((count * (endConfig.rxPct || 0)) / 100);
+      const reqUt = Math.ceil((count * (endConfig.utPct || 0)) / 100);
+      const reqLp = Math.ceil((count * (endConfig.lpPct || 0)) / 100);
+      const reqPm = Math.ceil((count * (endConfig.pmPct || 0)) / 100);
+
+      for (let i = 1; i <= count; i++) {
+        const isWelded = i <= weldedCount;
+        const num = i < 10 ? `0${i}` : `${i}`;
+        const rx = i <= reqRx ? (isWelded ? 'Aprobado' : 'Pendiente') : 'N/A';
+        const ut = i <= reqUt ? (isWelded ? 'Aprobado' : 'Pendiente') : 'N/A';
+        const lp = i <= reqLp ? (isWelded ? 'Aprobado' : 'Pendiente') : 'N/A';
+        const pm = i <= reqPm ? (isWelded ? 'Aprobado' : 'Pendiente') : 'N/A';
+        joints.push({
+          id: `J-${num}`,
+          diametro,
+          tipoUnion: 'BW',
+          estadoSoldadura: isWelded ? 'Soldada' : 'Pendiente',
+          soldador: isWelded ? defaultSoldador : 'Por asignar',
+          rx,
+          ut,
+          lp,
+          pm
+        });
+      }
+      return joints;
+    }
+
+    const INITIAL_DATA = {
+      activeTab: 'puentes',
+      activeOfId: 'OF-2026-014',
+      activeValveId: 'VAL-101',
+      activeRepairId: 'OR-2026-089',
+      bridgeFilterStatus: 'Todos',
+      bridgeFilterType: 'Todos',
+
+      ordenesFabricacion: [
+        {
+          id: 'OF-2026-014',
+          nombre: 'Puente de Producción General 4" ANSI 600',
+          cliente: 'Operadora Neuquén S.A.',
+          norma: 'ASME B31.3 / API 1104',
+          presionDiseno: '96 bar',
+          presionPH: '144 bar · 60 min',
+          fechaEntrega: '18/12/2026',
+          diasHabiles: 14,
+          horasRelojPlanta: 112,
+          hhPresupuestadas: 380,
+          estandarTallerHHPorPulgada: 1.60,
+          estandarTallerHHPorPulgadaEq: 1.15,
+          dotacion: [
+            { rol: 'Soldador Calificado', personas: 2 },
+            { rol: 'Cañista', personas: 2 },
+            { rol: 'Amolador / Ayudante', personas: 1 },
+            { rol: 'Pintor Industrial', personas: 1 },
+            { rol: 'Inspector Calidad / Nivel II', personas: 1 }
+          ],
+          etapasHH: [
+            { id: 'corte', nombre: 'Corte, Biselado y Presentado', especialidad: 'Cañistas / Amolador', presupuestadas: 95, reales: 86 },
+            { id: 'soldadura', nombre: 'Soldadura de Producción y Roscado', especialidad: 'Soldadores / Cañistas', presupuestadas: 155, reales: 128 },
+            { id: 'pruebas', nombre: 'Prueba de Válvulas y Prueba Hidráulica', especialidad: 'Cañistas + Calidad', presupuestadas: 45, reales: 38 },
+            { id: 'pintura', nombre: 'Granallado y Pintura Industrial', especialidad: 'Pintores', presupuestadas: 40, reales: 34 },
+            { id: 'calidad', nombre: 'Inspección, END y Data Book', especialidad: 'Inspector Nivel II', presupuestadas: 45, reales: 56 }
+          ],
+          partesDiarios: [
+            { id: 1, fecha: '03/12/2026', tramo: 'TR-02', etapa: 'Soldadura de Producción y Roscado', especialidad: 'Soldador Calificado', personas: 2, horasPorPersona: 6, totalHH: 12, nota: 'Relleno y terminación juntas J-05 a J-08' },
+            { id: 2, fecha: '03/12/2026', tramo: 'TR-03', etapa: 'Granallado y Pintura Industrial', especialidad: 'Pintor Industrial', personas: 1, horasPorPersona: 6, totalHH: 6, nota: 'Primera mano epoxi alto espesor' },
+            { id: 3, fecha: '04/12/2026', tramo: 'TR-05', etapa: 'Corte, Biselado y Presentado', especialidad: 'Cañista', personas: 2, horasPorPersona: 4, totalHH: 8, nota: 'Presentado línea drenaje 2" Sch 80' }
+          ],
+          tramos: [
+            {
+              id: 'TR-01',
+              nombre: 'Colector Entrada 4" Sch 80',
+              tipo: 'Soldado',
+              esSoldado: true,
+              esRoscado: false,
+              schedule: 'Sch 80',
+              factorEquivalente: 1.35,
+              juntasTotales: 8,
+              pulgadasTotales: 32,
+              pulgadasEjecutadas: 32,
+              diametroPaso: 4,
+              roscasTotales: 0,
+              roscasEjecutadas: 0,
+              wps: 'WPS-04 (GTAW + SMAW)',
+              soldador: 'S-03 · M. Gómez',
+              endConfig: { rxPct: 100, utPct: 0, lpPct: 100, pmPct: 0, normaCriterio: 'ASME B31.3 Sev. Normal' },
+              juntas: buildJoints(8, 8, 4, 'S-03', { rxPct: 100, utPct: 0, lpPct: 100, pmPct: 0 }),
+              canista: 'C-01 · L. Sosa',
+              detalleRoscado: '',
+              hitos: {
+                soldaduraRoscado: 'Aprobado',
+                pruebaValvulas: 'Aprobado',
+                pruebaHidraulica: 'Aprobado',
+                pintura: 'Aprobado',
+                liberacionFinal: 'Aprobado'
+              },
+              documentos: [
+                { id: 'd1', nombre: 'Certificados 3.1 Cañería y Accesorios (A106 Gr.B)', categoria: 'Materiales', cargado: true, meta: 'Colada #A4410 · ASTM A106 Gr.B · Verificado OK' },
+                { id: 'd2', nombre: 'Mapa de Soldadura y Registro de Cuños', categoria: 'Soldadura', cargado: true, meta: '8 juntas · 32" dir. / 43.2" eq. · WPS-04' },
+                { id: 'd3', nombre: 'Informe END (Radiografía RX 100% + LP 100%)', categoria: 'END', cargado: true, meta: 'Inf. RX-014-01 · 0 rechazos · Nivel II OK' },
+                { id: 'd4', nombre: 'Acta de Prueba Hidráulica (144 bar / 60 min)', categoria: 'Ensayos', cargado: true, meta: 'Reg. Manométrico #PH-881 · Sin pérdida' },
+                { id: 'd5', nombre: 'Protocolo de Pintura (Granallado Sa 2½ + 260 μm)', categoria: 'Pintura', cargado: true, meta: 'Espesor prom. 262 μm · Adherencia OK' },
+                { id: 'd6', nombre: 'Certificados de Válvulas Montadas', categoria: 'Válvulas', cargado: true, meta: 'Válvulas esféricas 4" 600# · API 6D' }
+              ]
+            },
+            {
+              id: 'TR-02',
+              nombre: 'Rama Medición y Válvulas 4" Sch 80',
+              tipo: 'Soldado',
+              esSoldado: true,
+              esRoscado: false,
+              schedule: 'Sch 80',
+              factorEquivalente: 1.35,
+              juntasTotales: 10,
+              pulgadasTotales: 40,
+              pulgadasEjecutadas: 32,
+              diametroPaso: 4,
+              roscasTotales: 0,
+              roscasEjecutadas: 0,
+              wps: 'WPS-04 (GTAW + SMAW)',
+              soldador: 'S-01 · C. Díaz',
+              endConfig: { rxPct: 10, utPct: 0, lpPct: 100, pmPct: 0, normaCriterio: 'ASME B31.3 Sev. Normal' },
+              juntas: buildJoints(10, 8, 4, 'S-01', { rxPct: 10, utPct: 0, lpPct: 100, pmPct: 0 }),
+              canista: 'C-01 · L. Sosa',
+              detalleRoscado: '',
+              hitos: {
+                soldaduraRoscado: 'En Curso',
+                pruebaValvulas: 'En Curso',
+                pruebaHidraulica: 'Pendiente',
+                pintura: 'Pendiente',
+                liberacionFinal: 'Pendiente'
+              },
+              documentos: [
+                { id: 'd1', nombre: 'Certificados 3.1 Cañería y Accesorios (A106 Gr.B)', categoria: 'Materiales', cargado: true, meta: 'Colada #A4415 · Bridas A105 · Verificado' },
+                { id: 'd2', nombre: 'Mapa de Soldadura y Registro de Cuños', categoria: 'Soldadura', cargado: true, meta: 'Parcial: 8/10 juntas (32" dir. / 43.2" eq.)' },
+                { id: 'd3', nombre: 'Informe END (RX 10% + LP 100%)', categoria: 'END', cargado: false, meta: 'Pendiente de carga tras finalizar junta J-10' },
+                { id: 'd4', nombre: 'Acta de Prueba Hidráulica (144 bar / 60 min)', categoria: 'Ensayos', cargado: false, meta: 'Pendiente de ensayo en banco' },
+                { id: 'd5', nombre: 'Protocolo de Pintura (Granallado Sa 2½ + Epoxi)', categoria: 'Pintura', cargado: false, meta: 'Pendiente de granallado y esquema' },
+                { id: 'd6', nombre: 'Certificados de Válvulas Montadas', categoria: 'Válvulas', cargado: true, meta: 'Válvulas Serie 600 · Certificados cargados' }
+              ]
+            },
+            {
+              id: 'TR-03',
+              nombre: 'Línea Bypass 2" Sch 160',
+              tipo: 'Soldado',
+              esSoldado: true,
+              esRoscado: false,
+              schedule: 'Sch 160',
+              factorEquivalente: 1.85,
+              juntasTotales: 12,
+              pulgadasTotales: 24,
+              pulgadasEjecutadas: 24,
+              diametroPaso: 2,
+              roscasTotales: 0,
+              roscasEjecutadas: 0,
+              wps: 'WPS-07 (GTAW Puro)',
+              soldador: 'S-03 · M. Gómez',
+              endConfig: { rxPct: 100, utPct: 20, lpPct: 100, pmPct: 0, normaCriterio: 'ASME B31.3 Alta Presión' },
+              juntas: buildJoints(12, 12, 2, 'S-03', { rxPct: 100, utPct: 20, lpPct: 100, pmPct: 0 }),
+              canista: 'C-02 · R. Pereyra',
+              detalleRoscado: '',
+              hitos: {
+                soldaduraRoscado: 'Aprobado',
+                pruebaValvulas: 'Aprobado',
+                pruebaHidraulica: 'Aprobado',
+                pintura: 'En Curso',
+                liberacionFinal: 'Pendiente'
+              },
+              documentos: [
+                { id: 'd1', nombre: 'Certificados 3.1 Cañería 2" Sch 160', categoria: 'Materiales', cargado: true, meta: 'Colada #B9102 · A106 Gr.B · OK' },
+                { id: 'd2', nombre: 'Mapa de Soldadura y Registro de Cuños', categoria: 'Soldadura', cargado: true, meta: '12 juntas · 24" dir. / 44.4" eq. · OK' },
+                { id: 'd3', nombre: 'Informe END (RX 100% + UT 20% + LP 100%)', categoria: 'END', cargado: true, meta: 'Inf. RX-014-03 · 12/12 juntas aprobadas' },
+                { id: 'd4', nombre: 'Acta de Prueba Hidráulica (144 bar / 60 min)', categoria: 'Ensayos', cargado: true, meta: 'PH aprobada el 02/12/2026' },
+                { id: 'd5', nombre: 'Protocolo de Pintura (260 μm)', categoria: 'Pintura', cargado: false, meta: 'En cabina de pintura — falta medición final' },
+                { id: 'd6', nombre: 'Certificados de Válvulas Bypass 2"', categoria: 'Válvulas', cargado: true, meta: 'Válvula globo 2" 600# · Verificada' }
+              ]
+            },
+            {
+              id: 'TR-04',
+              nombre: 'Colector Instrumentación y Manómetros 3/4" y 1" 3000#',
+              tipo: 'Roscado NPT',
+              esSoldado: false,
+              esRoscado: true,
+              schedule: 'Serie 3000#',
+              factorEquivalente: 1.00,
+              juntasTotales: 0,
+              pulgadasTotales: 0,
+              pulgadasEjecutadas: 0,
+              diametroPaso: 0,
+              roscasTotales: 14,
+              roscasEjecutadas: 14,
+              wps: 'No aplica (Unión Roscada)',
+              soldador: 'No aplica',
+              endConfig: { rxPct: 0, utPct: 0, lpPct: 0, pmPct: 0, normaCriterio: 'ASME B1.20.1' },
+              juntas: [],
+              canista: 'C-02 · R. Pereyra',
+              detalleRoscado: 'ASME B1.20.1 NPT · Sellador PTFE + Loctite 567 · Accesorios A105 3000#',
+              hitos: {
+                soldaduraRoscado: 'Aprobado',
+                pruebaValvulas: 'Aprobado',
+                pruebaHidraulica: 'Aprobado',
+                pintura: 'Aprobado',
+                liberacionFinal: 'Aprobado'
+              },
+              documentos: [
+                { id: 'd1', nombre: 'Certificados 3.1 Nipples y Accesorios Forjados 3000#', categoria: 'Materiales', cargado: true, meta: 'Colada #F3309 · ASTM A105 · Verificado' },
+                { id: 'd2', nombre: 'Planilla de Roscado, Calibre Pasa/No Pasa y Sellado', categoria: 'Armado', cargado: true, meta: '14 uniones NPT verificadas · OK' },
+                { id: 'd3', nombre: 'Acta de Prueba Hidráulica y Estanqueidad (144 bar)', categoria: 'Ensayos', cargado: true, meta: 'Cero exudación en roscas · Aprobado' },
+                { id: 'd4', nombre: 'Protocolo de Pintura e Identificación TAG', categoria: 'Pintura', cargado: true, meta: 'Esquema PU final 250 μm · OK' },
+                { id: 'd5', nombre: 'Certificados Válvulas Aguja y Manómetros', categoria: 'Válvulas', cargado: true, meta: 'Válvulas aguja 3/4" + Manómetro calibrado' }
+              ]
+            },
+            {
+              id: 'TR-05',
+              nombre: 'Línea de Drenaje y Venteo 2" Sch 80',
+              tipo: 'Mixto Soldado/Roscado',
+              esSoldado: true,
+              esRoscado: true,
+              schedule: 'Sch 80',
+              factorEquivalente: 1.35,
+              juntasTotales: 8,
+              pulgadasTotales: 16,
+              pulgadasEjecutadas: 8,
+              diametroPaso: 2,
+              roscasTotales: 4,
+              roscasEjecutadas: 2,
+              wps: 'WPS-04 (GTAW + SMAW)',
+              soldador: 'S-02 · J. López',
+              endConfig: { rxPct: 10, utPct: 0, lpPct: 100, pmPct: 0, normaCriterio: 'ASME B31.3' },
+              juntas: buildJoints(8, 4, 2, 'S-02', { rxPct: 10, utPct: 0, lpPct: 100, pmPct: 0 }),
+              canista: 'C-01 · L. Sosa',
+              detalleRoscado: '4 salidas roscadas NPT 1" Serie 3000# para tapones/purga',
+              hitos: {
+                soldaduraRoscado: 'En Curso',
+                pruebaValvulas: 'Pendiente',
+                pruebaHidraulica: 'Pendiente',
+                pintura: 'Pendiente',
+                liberacionFinal: 'Pendiente'
+              },
+              documentos: [
+                { id: 'd1', nombre: 'Certificados 3.1 Cañería 2" Sch 80 y Cuplas', categoria: 'Materiales', cargado: true, meta: 'Colada #D1092 · A106 Gr.B · OK' },
+                { id: 'd2', nombre: 'Mapa de Soldadura y Registro Roscado', categoria: 'Soldadura', cargado: false, meta: 'En ejecución (50% avance)' },
+                { id: 'd3', nombre: 'Informe END (RX 10% + LP 100%)', categoria: 'END', cargado: false, meta: 'Pendiente al finalizar soldadura' },
+                { id: 'd4', nombre: 'Acta de Prueba Hidráulica (144 bar / 60 min)', categoria: 'Ensayos', cargado: false, meta: 'Pendiente' },
+                { id: 'd5', nombre: 'Protocolo de Pintura', categoria: 'Pintura', cargado: false, meta: 'Pendiente' },
+                { id: 'd6', nombre: 'Certificados Válvulas Esféricas 2" Drenaje', categoria: 'Válvulas', cargado: false, meta: 'Pendiente de recepción de almacén' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'OF-2026-018',
+          nombre: 'Puente de Medición Bifásico 3" ANSI 300',
+          cliente: 'Yacimiento Sur S.A.',
+          norma: 'ASME B31.3 / AGA-3',
+          presionDiseno: '51 bar',
+          presionPH: '77 bar · 60 min',
+          fechaEntrega: '29/12/2026',
+          diasHabiles: 9,
+          horasRelojPlanta: 72,
+          hhPresupuestadas: 240,
+          estandarTallerHHPorPulgada: 1.55,
+          estandarTallerHHPorPulgadaEq: 1.15,
+          dotacion: [
+            { rol: 'Soldador Calificado', personas: 2 },
+            { rol: 'Cañista', personas: 1 },
+            { rol: 'Pintor Industrial', personas: 1 },
+            { rol: 'Inspector Calidad / Nivel II', personas: 1 }
+          ],
+          etapasHH: [
+            { id: 'corte', nombre: 'Corte, Biselado y Presentado', especialidad: 'Cañistas', presupuestadas: 60, reales: 52 },
+            { id: 'soldadura', nombre: 'Soldadura de Producción y Roscado', especialidad: 'Soldadores / Cañistas', presupuestadas: 95, reales: 64 },
+            { id: 'pruebas', nombre: 'Prueba de Válvulas y Prueba Hidráulica', especialidad: 'Cañistas + Calidad', presupuestadas: 30, reales: 16 },
+            { id: 'pintura', nombre: 'Granallado y Pintura Industrial', especialidad: 'Pintores', presupuestadas: 25, reales: 8 },
+            { id: 'calidad', nombre: 'Inspección, END y Data Book', especialidad: 'Inspector Nivel II', presupuestadas: 30, reales: 22 }
+          ],
+          partesDiarios: [
+            { id: 1, fecha: '03/12/2026', tramo: 'TR-01', etapa: 'Soldadura de Producción y Roscado', especialidad: 'Soldador Calificado', personas: 2, horasPorPersona: 5, totalHH: 10, nota: 'Colector entrada 3" finalizado' },
+            { id: 2, fecha: '04/12/2026', tramo: 'TR-02', etapa: 'Corte, Biselado y Presentado', especialidad: 'Cañista', personas: 1, horasPorPersona: 6, totalHH: 6, nota: 'Alineación tramo recto placa orificio AGA-3' }
+          ],
+          tramos: [
+            {
+              id: 'TR-01',
+              nombre: 'Colector Entrada Bifásico 3" Sch 80',
+              tipo: 'Soldado',
+              esSoldado: true,
+              esRoscado: false,
+              schedule: 'Sch 80',
+              factorEquivalente: 1.35,
+              juntasTotales: 10,
+              pulgadasTotales: 30,
+              pulgadasEjecutadas: 30,
+              diametroPaso: 3,
+              roscasTotales: 0,
+              roscasEjecutadas: 0,
+              wps: 'WPS-04 (GTAW + SMAW)',
+              soldador: 'S-01 · C. Díaz',
+              endConfig: { rxPct: 100, utPct: 0, lpPct: 100, pmPct: 0, normaCriterio: 'ASME B31.3' },
+              juntas: buildJoints(10, 10, 3, 'S-01', { rxPct: 100, utPct: 0, lpPct: 100, pmPct: 0 }),
+              canista: 'C-01 · L. Sosa',
+              detalleRoscado: '',
+              hitos: {
+                soldaduraRoscado: 'Aprobado',
+                pruebaValvulas: 'Aprobado',
+                pruebaHidraulica: 'Aprobado',
+                pintura: 'En Curso',
+                liberacionFinal: 'Pendiente'
+              },
+              documentos: [
+                { id: 'd1', nombre: 'Certificados 3.1 Cañería 3" Sch 80', categoria: 'Materiales', cargado: true, meta: 'Colada #C7741 · OK' },
+                { id: 'd2', nombre: 'Mapa de Soldadura (30" dir. / 40.5" eq.)', categoria: 'Soldadura', cargado: true, meta: '10 juntas · 30" · OK' },
+                { id: 'd3', nombre: 'Informe RX 100% + LP 100%', categoria: 'END', cargado: true, meta: 'Inf. RX-018-01 · Aprobado' },
+                { id: 'd4', nombre: 'Acta Prueba Hidráulica (77 bar)', categoria: 'Ensayos', cargado: true, meta: 'PH aprobada' },
+                { id: 'd5', nombre: 'Protocolo de Pintura', categoria: 'Pintura', cargado: false, meta: 'En curso' }
+              ]
+            },
+            {
+              id: 'TR-02',
+              nombre: 'Rama Placa Orificio y Medición 3" Sch 80',
+              tipo: 'Soldado',
+              esSoldado: true,
+              esRoscado: false,
+              schedule: 'Sch 80',
+              factorEquivalente: 1.35,
+              juntasTotales: 12,
+              pulgadasTotales: 36,
+              pulgadasEjecutadas: 18,
+              diametroPaso: 3,
+              roscasTotales: 0,
+              roscasEjecutadas: 0,
+              wps: 'WPS-04 (GTAW + SMAW)',
+              soldador: 'S-02 · J. López',
+              endConfig: { rxPct: 100, utPct: 100, lpPct: 100, pmPct: 0, normaCriterio: 'AGA-3 / ASME B31.3' },
+              juntas: buildJoints(12, 6, 3, 'S-02', { rxPct: 100, utPct: 100, lpPct: 100, pmPct: 0 }),
+              canista: 'C-01 · L. Sosa',
+              detalleRoscado: '',
+              hitos: {
+                soldaduraRoscado: 'En Curso',
+                pruebaValvulas: 'Pendiente',
+                pruebaHidraulica: 'Pendiente',
+                pintura: 'Pendiente',
+                liberacionFinal: 'Pendiente'
+              },
+              documentos: [
+                { id: 'd1', nombre: 'Certificados 3.1 Bridas Portaplaca y Caño 3"', categoria: 'Materiales', cargado: true, meta: 'Colada #C7799 · OK' },
+                { id: 'd2', nombre: 'Control Dimensional Interno AGA-3', categoria: 'Calidad', cargado: true, meta: 'Ovalización y escalón dentro de tolerancia' },
+                { id: 'd3', nombre: 'Informe RX 100% + UT 100%', categoria: 'END', cargado: false, meta: 'Pendiente' },
+                { id: 'd4', nombre: 'Acta Prueba Hidráulica (77 bar)', categoria: 'Ensayos', cargado: false, meta: 'Pendiente' },
+                { id: 'd5', nombre: 'Protocolo de Pintura', categoria: 'Pintura', cargado: false, meta: 'Pendiente' }
+              ]
+            },
+            {
+              id: 'TR-03',
+              nombre: 'Tomas Presión Diferencial y Transmisores 1/2" y 3/4"',
+              tipo: 'Roscado NPT',
+              esSoldado: false,
+              esRoscado: true,
+              schedule: 'Serie 3000#',
+              factorEquivalente: 1.00,
+              juntasTotales: 0,
+              pulgadasTotales: 0,
+              pulgadasEjecutadas: 0,
+              diametroPaso: 0,
+              roscasTotales: 12,
+              roscasEjecutadas: 8,
+              wps: 'No aplica',
+              soldador: 'No aplica',
+              endConfig: { rxPct: 0, utPct: 0, lpPct: 0, pmPct: 0, normaCriterio: 'ASME B1.20.1' },
+              juntas: [],
+              canista: 'C-02 · R. Pereyra',
+              detalleRoscado: 'ASME B1.20.1 NPT · Tubing y accesorios SS 316',
+              hitos: {
+                soldaduraRoscado: 'En Curso',
+                pruebaValvulas: 'En Curso',
+                pruebaHidraulica: 'Pendiente',
+                pintura: 'Pendiente',
+                liberacionFinal: 'Pendiente'
+              },
+              documentos: [
+                { id: 'd1', nombre: 'Certificados Accesorios SS 316', categoria: 'Materiales', cargado: true, meta: 'Colada #SS-990 · OK' },
+                { id: 'd2', nombre: 'Planilla de Roscado y Manifold', categoria: 'Armado', cargado: false, meta: '8/12 uniones terminadas' },
+                { id: 'd3', nombre: 'Acta Prueba Hidráulica', categoria: 'Ensayos', cargado: false, meta: 'Pendiente' }
+              ]
+            },
+            {
+              id: 'TR-04',
+              nombre: 'Línea Purga y Venteo 2" Sch 40',
+              tipo: 'Mixto Soldado/Roscado',
+              esSoldado: true,
+              esRoscado: true,
+              schedule: 'Sch 40',
+              factorEquivalente: 1.00,
+              juntasTotales: 6,
+              pulgadasTotales: 12,
+              pulgadasEjecutadas: 0,
+              diametroPaso: 2,
+              roscasTotales: 4,
+              roscasEjecutadas: 0,
+              wps: 'WPS-04',
+              soldador: 'Por asignar',
+              endConfig: { rxPct: 10, utPct: 0, lpPct: 50, pmPct: 0, normaCriterio: 'ASME B31.3' },
+              juntas: buildJoints(6, 0, 2, 'Por asignar', { rxPct: 10, utPct: 0, lpPct: 50, pmPct: 0 }),
+              canista: 'C-01 · L. Sosa',
+              detalleRoscado: '4 salidas NPT 3/4" con tapón hexagonal A105',
+              hitos: {
+                soldaduraRoscado: 'Pendiente',
+                pruebaValvulas: 'Pendiente',
+                pruebaHidraulica: 'Pendiente',
+                pintura: 'Pendiente',
+                liberacionFinal: 'Pendiente'
+              },
+              documentos: [
+                { id: 'd1', nombre: 'Certificados 3.1 Cañería 2" Sch 40', categoria: 'Materiales', cargado: true, meta: 'Material recibido en almacén' },
+                { id: 'd2', nombre: 'Mapa Soldadura + Roscado', categoria: 'Soldadura', cargado: false, meta: 'Pendiente' },
+                { id: 'd3', nombre: 'Informe END (RX 10% + LP 50%)', categoria: 'END', cargado: false, meta: 'Pendiente' },
+                { id: 'd4', nombre: 'Acta Prueba Hidráulica', categoria: 'Ensayos', cargado: false, meta: 'Pendiente' }
+              ]
+            }
+          ]
+        }
+      ],
+
+      valvulas: [
+        {
+          id: 'VAL-101',
+          nombre: 'Válvula Esférica Trunnion 4" Serie 600 RJ c/ Actuador Neumático',
+          norma: 'API 6D / API 598 / NACE MR0175',
+          tag: 'XV-4012',
+          cliente: 'Operadora Neuquén S.A.',
+          serie: 'SN-2026-0411',
+          presionCuerpo: '155 bar · 15 min',
+          presionAsiento: '112 bar Hidr. / 6 bar Neum.',
+          partes: [
+            { id: 'p1', nombre: 'Cuerpo (Body)', material: 'ASTM A216 WCB', colada: 'Colada H-88412', specDoc: 'Cert. 3.1 + Control Dimensional', disponible: true, docCargada: true },
+            { id: 'p2', nombre: 'Cierre / Tapa (Bonete)', material: 'ASTM A216 WCB', colada: 'Colada H-88419', specDoc: 'Cert. 3.1 + END Partículas Mag.', disponible: true, docCargada: true },
+            { id: 'p3', nombre: 'Obturador (Esfera Trunnion)', material: 'ASTM A182 F316 + ENP', colada: 'Colada S-30491', specDoc: 'Cert. 3.1 + Espesor Níquel Químico', disponible: true, docCargada: true },
+            { id: 'p4', nombre: 'Vástago (Stem Anti-blowout)', material: 'AISI 410 / 17-4PH', colada: 'Colada V-11902', specDoc: 'Cert. 3.1 + Ensayo Dureza HRC', disponible: true, docCargada: true },
+            { id: 'p5', nombre: 'Asientos (Seats x2)', material: 'Devlon V + A182 F316', colada: 'Lote L-4401', specDoc: 'Certificado de Material Polímero', disponible: true, docCargada: true },
+            { id: 'p6', nombre: 'Kit Sellos / O-Rings / Grafito Fire-Safe', material: 'Viton AED + Grafito', colada: 'Lote OR-992', specDoc: 'Cert. Curado / Lote Elastómero', disponible: false, docCargada: false },
+            { id: 'p7', nombre: 'Espárragos y Tuercas', material: 'ASTM A193 B7 / A194 2H', colada: 'Colada B7-5521', specDoc: 'Cert. 3.1 Tracción y Dureza', disponible: true, docCargada: true },
+            { id: 'p8', nombre: 'Actuador Neumático Simple Efecto', material: 'Scotch Yoke Fail-Close', colada: 'Serie ACT-2026-09', specDoc: 'Cert. Fábrica + Curva Torque (5.5 bar)', disponible: true, docCargada: false }
+          ],
+          hitos: [
+            { id: 'vh1', titulo: '1. Partes Completas y Control Dimensional', desc: 'Verificación 100% de despiece, coladas grabadas y tolerancias de mecanizado.', detalle: 'Requiere 8/8 partes en taller', estado: 'En Curso' },
+            { id: 'vh2', titulo: '2. Armado de Válvula', desc: 'Limpieza, lubricación de asientos, montaje de esfera/vástago y torqueo cruzado de espárragos.', detalle: 'Torque especificado: 320 Nm', estado: 'Pendiente' },
+            { id: 'vh3', titulo: '3. Prueba Hidráulica (Cuerpo y Asiento)', desc: 'Cuerpo 155 bar (15 min) + Asiento Alta Presión 112 bar + Asiento Baja Neumática 6 bar.', detalle: 'Cero fugas admisible (API 6D)', estado: 'Pendiente' },
+            { id: 'vh4', titulo: '4. Prueba de Cierre Neumático / Actuador', desc: 'Montaje actuador, carrera 0-90° en < 4 seg, validación de resorte Fail-Close a 5.5 bar.', detalle: 'Ciclo apertura/cierre x5 sin trabas', estado: 'Pendiente' },
+            { id: 'vh5', titulo: '5. Prueba ante el Cliente (FAT / Hold Point)', desc: 'Ensayo presenciado por inspector de Operadora Neuquén con firma de protocolo FAT.', detalle: 'Requiere aviso 48 hs previas', estado: 'Pendiente' },
+            { id: 'vh6', titulo: '6. Pintura y Placa TAG', desc: 'Granallado Sa 2½, epoxi zinc + poliuretano 180 μm y remachado de chapa API inox.', detalle: 'Tag XV-4012 · Color Amarillo Seg.', estado: 'Pendiente' },
+            { id: 'vh7', titulo: '7. Liberación Final y Data Book Completo', desc: 'Emisión de Certificado de Conformidad final y Data Book con trazabilidad de 8 componentes.', detalle: 'Validación bloqueada hasta completar todo', estado: 'Pendiente' }
+          ]
+        },
+        {
+          id: 'VAL-102',
+          nombre: 'Válvula Esférica Flotante 2" Serie 600 RF Manual',
+          norma: 'API 6D / API 607 Fire-Safe',
+          tag: 'HV-2008',
+          cliente: 'Operadora Neuquén S.A.',
+          serie: 'SN-2026-0419',
+          presionCuerpo: '155 bar · 5 min',
+          presionAsiento: '112 bar Hidr. / 6 bar Neum.',
+          partes: [
+            { id: 'p1', nombre: 'Cuerpo (Body) 2 piezas', material: 'ASTM A105 Forjado', colada: 'Colada F-1120', specDoc: 'Cert. 3.1', disponible: true, docCargada: true },
+            { id: 'p2', nombre: 'Tapa Lateral (End Cap)', material: 'ASTM A105 Forjado', colada: 'Colada F-1124', specDoc: 'Cert. 3.1', disponible: true, docCargada: true },
+            { id: 'p3', nombre: 'Obturador (Esfera Flotante)', material: 'ASTM A182 F316', colada: 'Colada S-7012', specDoc: 'Cert. 3.1', disponible: true, docCargada: true },
+            { id: 'p4', nombre: 'Vástago (Stem)', material: 'AISI 316 / 17-4PH', colada: 'Colada V-4402', specDoc: 'Cert. 3.1', disponible: true, docCargada: true },
+            { id: 'p5', nombre: 'Asientos (Seats x2)', material: 'RPTFE (Teflón Reforzado)', colada: 'Lote RT-810', specDoc: 'Cert. Polímero', disponible: true, docCargada: true },
+            { id: 'p6', nombre: 'Empaquetadura y Juntas Fire-Safe', material: 'Grafito + Viton', colada: 'Lote GF-201', specDoc: 'Cert. Lote', disponible: true, docCargada: true },
+            { id: 'p7', nombre: 'Espárragos y Tuercas', material: 'ASTM A193 B7 / 2H', colada: 'Colada B7-1902', specDoc: 'Cert. 3.1', disponible: true, docCargada: true },
+            { id: 'p8', nombre: 'Palanca Manual con Traba Candado', material: 'Acero al Carbono Zincado', colada: 'Lote PL-09', specDoc: 'Plano / Control Dimensional', disponible: true, docCargada: true }
+          ],
+          hitos: [
+            { id: 'vh1', titulo: '1. Partes Completas y Control Dimensional', desc: '8/8 partes verificadas y coladas cargadas.', detalle: 'Control dimensional OK', estado: 'Aprobado' },
+            { id: 'vh2', titulo: '2. Armado de Válvula', desc: 'Armado y torqueo según procedimiento interno.', detalle: 'Armador: R. Pereyra', estado: 'Aprobado' },
+            { id: 'vh3', titulo: '3. Prueba Hidráulica (Cuerpo y Asiento)', desc: 'Cuerpo 155 bar y asiento 112 bar sin fugas.', detalle: 'Acta #PH-V-102 aprobada', estado: 'Aprobado' },
+            { id: 'vh4', titulo: '4. Prueba de Cierre Neumático (6 bar)', desc: 'Estanqueidad neumática en ambos sentidos y prueba torque palanca.', detalle: '0 burbujas en 3 min', estado: 'Aprobado' },
+            { id: 'vh5', titulo: '5. Prueba ante el Cliente (FAT / Hold Point)', desc: 'Liberada en banco ante inspección de Operadora Neuquén.', detalle: 'Firmado 02/12/2026', estado: 'Aprobado' },
+            { id: 'vh6', titulo: '6. Pintura y Placa TAG', desc: 'Espesor 185 μm + Placa TAG HV-2008 remachada.', detalle: 'Espesor OK', estado: 'Aprobado' },
+            { id: 'vh7', titulo: '7. Liberación Final y Data Book Completo', desc: 'Lista para despacho en cajón con protección de bridas.', detalle: 'Liberada OK', estado: 'Aprobado' }
+          ]
+        },
+        {
+          id: 'VAL-103',
+          nombre: 'Válvula Esclusa 3" Serie 300 RF Brida',
+          norma: 'API 600 / API 598',
+          tag: 'GV-3015',
+          cliente: 'Yacimiento Sur S.A.',
+          serie: 'SN-2026-0428',
+          presionCuerpo: '78 bar · 15 min',
+          presionAsiento: '56 bar Hidr. / 6 bar Neum.',
+          partes: [
+            { id: 'p1', nombre: 'Cuerpo (Body)', material: 'ASTM A216 WCB', colada: 'Colada H-91044', specDoc: 'Cert. 3.1 + RX Fundición', disponible: true, docCargada: true },
+            { id: 'p2', nombre: 'Bonete Embridado (OS&Y)', material: 'ASTM A216 WCB', colada: 'Colada H-91045', specDoc: 'Cert. 3.1', disponible: true, docCargada: true },
+            { id: 'p3', nombre: 'Obturador (Cuña Flexible Trim 8)', material: 'ASTM A216 WCB + Stellite 6', colada: 'Colada W-3310', specDoc: 'Cert. 3.1 + LP Cara Sellado', disponible: true, docCargada: true },
+            { id: 'p4', nombre: 'Vástago Ascendente (Stem)', material: 'ASTM A182 F6a (13% Cr)', colada: 'Colada V-6109', specDoc: 'Cert. 3.1', disponible: true, docCargada: true },
+            { id: 'p5', nombre: 'Aros de Asiento (Seat Rings x2)', material: 'A105 + Stellite 6', colada: 'Lote ST-441', specDoc: 'Cert. Material + Lapeado', disponible: true, docCargada: true },
+            { id: 'p6', nombre: 'Empaquetadura Vástago y Junta Espirometálica', material: 'Grafito + SS316/Grafito', colada: 'Lote EM-112', specDoc: 'Cert. Lote', disponible: true, docCargada: true },
+            { id: 'p7', nombre: 'Espárragos y Tuercas', material: 'ASTM A193 B7 / 2H', colada: 'Colada B7-6091', specDoc: 'Cert. 3.1', disponible: true, docCargada: true },
+            { id: 'p8', nombre: 'Volante de Hierro Nodular y Yugo', material: 'ASTM A536 + Bronce', colada: 'Lote VL-52', specDoc: 'Control Dimensional', disponible: true, docCargada: false }
+          ],
+          hitos: [
+            { id: 'vh1', titulo: '1. Partes Completas y Control Dimensional', desc: 'Lapeado de cuña y asientos verificado por azul de Prusia.', detalle: '8/8 partes en taller', estado: 'Aprobado' },
+            { id: 'vh2', titulo: '2. Armado de Válvula', desc: 'Prensaestopas ajustado y torqueo bonete completado.', detalle: 'Armador: C. Díaz', estado: 'Aprobado' },
+            { id: 'vh3', titulo: '3. Prueba Hidráulica (Cuerpo y Asiento)', desc: 'Cuerpo 78 bar OK · Asiento cara B en curso.', detalle: 'En banco de pruebas', estado: 'En Curso' },
+            { id: 'vh4', titulo: '4. Prueba de Cierre Neumático (6 bar)', desc: 'Ensayo neumático baja presión API 598.', detalle: 'Pendiente tras PH', estado: 'Pendiente' },
+            { id: 'vh5', titulo: '5. Prueba ante el Cliente (FAT / Hold Point)', desc: 'Citado inspector para el viernes 10:00 hs.', detalle: 'Programada', estado: 'Pendiente' },
+            { id: 'vh6', titulo: '6. Pintura y Placa TAG', desc: 'Esquema epoxi gris industrial + chapa GV-3015.', detalle: 'Pendiente', estado: 'Pendiente' },
+            { id: 'vh7', titulo: '7. Liberación Final y Data Book Completo', desc: 'Cierre de carpeta técnica.', detalle: 'Pendiente', estado: 'Pendiente' }
+          ]
+        }
+      ],
+
+      ordenesReparacion: [
+        {
+          id: 'OR-2026-089',
+          equipo: 'Válvula Esférica Trunnion 6" Serie 600 RJ',
+          cliente: 'Operadora Neuquén S.A.',
+          tag: 'ESD-601',
+          serie: 'TR-600-884',
+          fechaIngreso: '01/12/2026',
+          motivoIngreso: 'Pérdida interna por asiento en cierre de emergencia (ESD) y vástago pesado al accionamiento.',
+          piezas: [
+            {
+              id: 'rp1',
+              nombre: '1. Ingreso General de Válvula (Recepción)',
+              svgKind: 'valve_body',
+              accion: 'Limpieza y Reutilización',
+              diagnostico: 'Ingreso con restos de crudo, óxido superficial externo y bridas RJ golpeadas levemente en cara externa. Sin fisuras en cuerpo fundido.',
+              trazabilidad: 'Limpieza hidroarenado + repaso cara brida OK',
+              fechaAntes: '01/12/2026 09:14',
+              etiquetaAntes: 'Óxido externo e incrustaciones en cavidad',
+              fechaDespues: '04/12/2026 11:20',
+              etiquetaDespues: 'Cuerpo limpio, granallado y protegido',
+              fotoDespuesLista: true,
+              imgAntesUrl: null,
+              imgDespuesUrl: null
+            },
+            {
+              id: 'rp2',
+              nombre: '2. Obturador (Esfera 6" Trunnion)',
+              svgKind: 'sphere',
+              accion: 'Reemplazar por Pieza Nueva',
+              diagnostico: 'Esfera con rayaduras profundas de 0.8 mm en zona de sello y desprendimiento de níquel químico (ENP) por arrastre de sólidos/arena. No admite relapeado.',
+              trazabilidad: 'Esfera nueva ASTM A182 F316 + ENP 75μm · Colada S-9941',
+              fechaAntes: '01/12/2026 11:05',
+              etiquetaAntes: 'Rayaduras 0.8 mm y descascarado ENP',
+              fechaDespues: '04/12/2026 09:40',
+              etiquetaDespues: 'Esfera nueva acabado espejo · Colada S-9941',
+              fotoDespuesLista: true,
+              imgAntesUrl: null,
+              imgDespuesUrl: null
+            },
+            {
+              id: 'rp3',
+              nombre: '3. Asientos e Insertos (Seats x2)',
+              svgKind: 'seat',
+              accion: 'Reemplazar por Pieza Nueva',
+              diagnostico: 'Insertos de Devlon V deformados y fisurados en cuadrante inferior; erosión por cavitación en labio metálico de respaldo.',
+              trazabilidad: 'Kit x2 Asientos Devlon V + A182 F316 · Lote DV-2209',
+              fechaAntes: '01/12/2026 11:22',
+              etiquetaAntes: 'Inserto Devlon fisurado y deformado',
+              fechaDespues: '04/12/2026 09:55',
+              etiquetaDespues: 'Asientos nuevos instalados con resortes Inconel',
+              fotoDespuesLista: true,
+              imgAntesUrl: null,
+              imgDespuesUrl: null
+            },
+            {
+              id: 'rp4',
+              nombre: '4. Vástago (Stem) y Alojamiento O-Rings',
+              svgKind: 'stem',
+              accion: 'Recuperar (Mecanizado / Lapeado / ENP)',
+              diagnostico: 'Leve picadura en pista de sello secundario y buje de fricción engrasado reseco. Mecanizado en torno, aporte ENP y rectificado a medida nominal.',
+              trazabilidad: 'Rectificado Ø -0.05 mm + Kit O-Rings Viton AED Lote OR-992',
+              fechaAntes: '01/12/2026 11:40',
+              etiquetaAntes: 'Pitting en pista O-Ring y corrosión leve',
+              fechaDespues: '04/12/2026 10:30',
+              etiquetaDespues: 'Vástago rectificado y sellos nuevos montados',
+              fotoDespuesLista: true,
+              imgAntesUrl: null,
+              imgDespuesUrl: null
+            },
+            {
+              id: 'rp5',
+              nombre: '5. Cuerpo Interno y Pista Bridas RJ',
+              svgKind: 'flange',
+              accion: 'Recuperar (Mecanizado / Lapeado / ENP)',
+              diagnostico: 'Marcas de corrosión en ranura octogonal RTJ (Ring Type Joint) de brida lado salida y suciedad en puertos de inyección de grasa.',
+              trazabilidad: 'Lapeado pista RTJ R-45 + Limpieza puertos + LP 100% OK',
+              fechaAntes: '01/12/2026 14:10',
+              etiquetaAntes: 'Picaduras leves en ranura RTJ R-45',
+              fechaDespues: '04/12/2026 11:00',
+              etiquetaDespues: 'Ranura RTJ rectificada · LP 100% Aprobado',
+              fotoDespuesLista: true,
+              imgAntesUrl: null,
+              imgDespuesUrl: null
+            },
+            {
+              id: 'rp6',
+              nombre: '6. Armado Final en Banco de Prueba Hidráulica',
+              svgKind: 'test_bench',
+              accion: 'Limpieza y Reutilización',
+              diagnostico: 'Rearmado completo con espárragos lubricados, pendiente registro fotográfico final de montaje en banco hidráulico.',
+              trazabilidad: 'Protocolo PH API 6D (Cuerpo 155 bar / Asiento 112 bar)',
+              fechaAntes: '01/12/2026 09:20',
+              etiquetaAntes: 'Desarme inicial en banco de taller',
+              fechaDespues: 'Pendiente de captura en banco',
+              etiquetaDespues: 'Válvula armada, pintada y ensayada OK',
+              fotoDespuesLista: false,
+              imgAntesUrl: null,
+              imgDespuesUrl: null
+            }
+          ],
+          hitos: [
+            { id: 'rh1', titulo: '1. Recepción y Registro Fotográfico de Ingreso', desc: 'Fotos de las 4 caras, chapa TAG original y estado de bridas al bajar del camión.', estado: 'Aprobado' },
+            { id: 'rh2', titulo: '2. Desarme, Limpieza y Diagnóstico Fotográfico por Pieza', desc: 'Evidencia fotográfica de defectos en esfera, asientos, vástago y pista RTJ.', estado: 'Aprobado' },
+            { id: 'rh3', titulo: '3. Informe Técnico / Presupuesto Aprobado por Cliente', desc: 'Envío de informe con fotos Antes justificando reemplazo de esfera y asientos.', estado: 'Aprobado' },
+            { id: 'rh4', titulo: '4. Provisión de Repuestos / Mecanizado y Lapeado', desc: 'Recepción de esfera S-9941, kit de asientos/sellos y rectificado de vástago.', estado: 'Aprobado' },
+            { id: 'rh5', titulo: '5. Rearmado con Fotos de Evidencia (Cómo Quedó)', desc: 'Requiere foto Después cargada en todas las piezas antes de cerrar cuerpo.', estado: 'En Curso' },
+            { id: 'rh6', titulo: '6. Prueba Hidráulica y Neumática (API 598 / API 6D)', desc: 'Cuerpo 155 bar + Asiento Alta/Baja presión con cero fugas.', estado: 'Pendiente' },
+            { id: 'rh7', titulo: '7. Pintura, Placa de Reparación y Entrega de Dossier Fotográfico', desc: 'Colocación de chapa "REPARADA" con fecha y entrega del Dossier Antes/Después.', estado: 'Pendiente' }
+          ]
+        },
+        {
+          id: 'OR-2026-092',
+          equipo: 'Válvula Esclusa 4" Serie 300 RF',
+          cliente: 'Compresora Río Neuquén',
+          tag: 'GV-412',
+          serie: 'API600-319',
+          fechaIngreso: '02/12/2026',
+          motivoIngreso: 'Erosión severa en caras de cuña (Trim 8) y fuga continua por empaquetadura de vástago.',
+          piezas: [
+            {
+              id: 'rp1',
+              nombre: '1. Ingreso General y Bonete OS&Y',
+              svgKind: 'valve_body',
+              accion: 'Limpieza y Reutilización',
+              diagnostico: 'Tuerca de yugo desgastada y espárragos oxidados. Cuerpo en buen estado dimensional.',
+              trazabilidad: 'Arenado cuerpo + Cambio espárragos B7/2H',
+              fechaAntes: '02/12/2026 08:45',
+              etiquetaAntes: 'Fuga de hidrocarburo seco por prensaestopas',
+              fechaDespues: '04/12/2026 13:10',
+              etiquetaDespues: 'Bonete limpio con espárragos nuevos B7',
+              fotoDespuesLista: true,
+              imgAntesUrl: null,
+              imgDespuesUrl: null
+            },
+            {
+              id: 'rp2',
+              nombre: '2. Cuña Flexible (Wedge Trim 8)',
+              svgKind: 'sphere',
+              accion: 'Recuperar (Mecanizado / Lapeado / ENP)',
+              diagnostico: 'Surcos de erosión de 0.35 mm en cara de sellado Stellite 6. Recuperable mediante rectificado plano y lapeado con pasta diamantada.',
+              trazabilidad: 'Rectificado y Lapeado espejo · Control Azul de Prusia > 90%',
+              fechaAntes: '02/12/2026 10:15',
+              etiquetaAntes: 'Erosión por paso parcial (estrangulamiento)',
+              fechaDespues: 'Pendiente de lapeado final',
+              etiquetaDespues: 'Caras lapeadas con contacto 95% azul de Prusia',
+              fotoDespuesLista: false,
+              imgAntesUrl: null,
+              imgDespuesUrl: null
+            },
+            {
+              id: 'rp3',
+              nombre: '3. Aros de Asiento (Seat Rings)',
+              svgKind: 'seat',
+              accion: 'Recuperar (Mecanizado / Lapeado / ENP)',
+              diagnostico: 'Marcas leves en pista de asiento lado entrada. Se lapean in-situ con útil neumático.',
+              trazabilidad: 'Lapeado in-situ + LP 100% sin indicaciones',
+              fechaAntes: '02/12/2026 10:30',
+              etiquetaAntes: 'Desgaste leve en aro lado entrada',
+              fechaDespues: 'Pendiente de ensayo',
+              etiquetaDespues: 'Asientos lapeados y verificados con LP',
+              fotoDespuesLista: false,
+              imgAntesUrl: null,
+              imgDespuesUrl: null
+            },
+            {
+              id: 'rp4',
+              nombre: '4. Vástago 13% Cr y Empaquetadura',
+              svgKind: 'stem',
+              accion: 'Reemplazar por Pieza Nueva',
+              diagnostico: 'Vástago con torcedura de 0.6 mm en zona roscada y picaduras severas bajo empaquetadura. Reemplazo completo de vástago y anillos de grafito.',
+              trazabilidad: 'Vástago nuevo ASTM A182 F6a (Colada V-882) + Grafito trenzado',
+              fechaAntes: '02/12/2026 10:50',
+              etiquetaAntes: 'Vástago torcido y corroído bajo prensaestopas',
+              fechaDespues: 'Pendiente montaje',
+              etiquetaDespues: 'Vástago nuevo F6a + Empaquetadura grafito',
+              fotoDespuesLista: false,
+              imgAntesUrl: null,
+              imgDespuesUrl: null
+            }
+          ],
+          hitos: [
+            { id: 'rh1', titulo: '1. Recepción y Registro Fotográfico de Ingreso', desc: 'Válvula recibida, desarmada parcialmente para relevamiento.', estado: 'Aprobado' },
+            { id: 'rh2', titulo: '2. Desarme, Limpieza y Diagnóstico Fotográfico por Pieza', desc: 'Fotos de cuña erosionada y vástago torcido cargadas.', estado: 'Aprobado' },
+            { id: 'rh3', titulo: '3. Informe Técnico / Presupuesto Aprobado por Cliente', desc: 'Cliente aprobó reemplazo de vástago y lapeado de cuña/asientos.', estado: 'Aprobado' },
+            { id: 'rh4', titulo: '4. Provisión de Repuestos / Mecanizado y Lapeado', desc: 'En máquina lapeadora y esperando vástago F6a.', estado: 'En Curso' },
+            { id: 'rh5', titulo: '5. Rearmado con Fotos de Evidencia (Cómo Quedó)', desc: 'Pendiente fotos Después de cuña, asientos y vástago.', estado: 'Pendiente' },
+            { id: 'rh6', titulo: '6. Prueba Hidráulica y Neumática (API 598)', desc: 'Cuerpo 78 bar + Asiento 56 bar.', estado: 'Pendiente' },
+            { id: 'rh7', titulo: '7. Pintura, Placa de Reparación y Entrega de Dossier Fotográfico', desc: 'Cierre de orden.', estado: 'Pendiente' }
+          ]
+        }
+      ]
+    };
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    let state = cloneData(INITIAL_DATA);
+
+    // =========================================================================
+    // 2. HELPERS DE CÁLCULO Y ESTILOS
+    // =========================================================================
+    function getStatusBadgeClass(status) {
+      if (status === 'Aprobado' || status === 'Completo' || status === 'Disponible' || status === 'Cargado' || status === 'Soldada') {
+        return 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30';
+      }
+      if (status === 'En Curso' || status === 'En Proceso' || status === 'Recuperar (Mecanizado / Lapeado / ENP)') {
+        return 'bg-amber-500/15 text-amber-500 border border-amber-500/30';
+      }
+      if (status === 'Limpieza y Reutilización') {
+        return 'bg-sky-500/15 text-sky-500 border border-sky-500/30';
+      }
+      if (status === 'N/A') {
+        return 'bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)]';
+      }
+      return 'bg-rose-500/15 text-rose-500 border border-rose-500/30';
+    }
+
+    function getTramoOverallStatus(tramo) {
+      const vals = Object.values(tramo.hitos);
+      if (vals.every(v => v === 'Aprobado')) return 'Completo';
+      if (vals.some(v => v === 'En Curso' || v === 'Aprobado')) return 'En Proceso';
+      return 'Pendiente';
+    }
+
+    function getCurrentOF() {
+      return state.ordenesFabricacion.find(o => o.id === state.activeOfId) || state.ordenesFabricacion[0];
+    }
+
+    function getCurrentValve() {
+      return state.valvulas.find(v => v.id === state.activeValveId) || state.valvulas[0];
+    }
+
+    function getCurrentRepair() {
+      return state.ordenesReparacion.find(r => r.id === state.activeRepairId) || state.ordenesReparacion[0];
+    }
+
+    function computeEndSummary(tramo) {
+      if (!tramo.esSoldado || !tramo.juntas || tramo.juntas.length === 0) return null;
+      const methods = [
+        { key: 'rx', label: 'RX', pct: tramo.endConfig.rxPct || 0 },
+        { key: 'ut', label: 'UT', pct: tramo.endConfig.utPct || 0 },
+        { key: 'lp', label: 'LP', pct: tramo.endConfig.lpPct || 0 },
+        { key: 'pm', label: 'PM', pct: tramo.endConfig.pmPct || 0 }
+      ];
+      return methods.map(m => {
+        const requiredCount = Math.ceil((tramo.juntasTotales * m.pct) / 100);
+        const approvedCount = tramo.juntas.filter(j => j[m.key] === 'Aprobado').length;
+        const rejectedCount = tramo.juntas.filter(j => j[m.key] === 'Rechazo/Reparación').length;
+        const ok = m.pct === 0 ? true : (approvedCount >= requiredCount && rejectedCount === 0);
+        return { ...m, requiredCount, approvedCount, rejectedCount, ok };
+      });
+    }
+
+    function computeOfMetrics(of) {
+      let totalHitos = 0;
+      let hitosAprobados = 0;
+      let tramosCompletos = 0;
+      let pulgadasTotales = 0;
+      let pulgadasEjecutadas = 0;
+      let pulgadasEqTotales = 0;
+      let pulgadasEqEjecutadas = 0;
+      let roscasTotales = 0;
+      let roscasEjecutadas = 0;
+      let docsTotales = 0;
+      let docsCargados = 0;
+
+      of.tramos.forEach(t => {
+        const hitosList = Object.values(t.hitos);
+        totalHitos += hitosList.length;
+        hitosAprobados += hitosList.filter(h => h === 'Aprobado').length;
+        if (getTramoOverallStatus(t) === 'Completo') tramosCompletos++;
+        pulgadasTotales += t.pulgadasTotales;
+        pulgadasEjecutadas += t.pulgadasEjecutadas;
+        const factor = t.factorEquivalente || 1;
+        pulgadasEqTotales += t.pulgadasTotales * factor;
+        pulgadasEqEjecutadas += t.pulgadasEjecutadas * factor;
+        roscasTotales += t.roscasTotales;
+        roscasEjecutadas += t.roscasEjecutadas;
+        docsTotales += t.documentos.length;
+        docsCargados += t.documentos.filter(d => d.cargado).length;
+      });
+
+      const hhRealesTotales = of.etapasHH.reduce((acc, e) => acc + e.reales, 0);
+      const etapaSoldadura = of.etapasHH.find(e => e.id === 'soldadura');
+      const hhSoldadura = etapaSoldadura ? etapaSoldadura.reales : 0;
+      const hhPorPulgada = pulgadasEjecutadas > 0 ? (hhSoldadura / pulgadasEjecutadas) : 0;
+      const hhPorPulgadaEq = pulgadasEqEjecutadas > 0 ? (hhSoldadura / pulgadasEqEjecutadas) : 0;
+      const totalPersonas = of.dotacion.reduce((acc, d) => acc + d.personas, 0);
+
+      return {
+        avancePct: totalHitos ? Math.round((hitosAprobados / totalHitos) * 100) : 0,
+        hitosAprobados,
+        totalHitos,
+        tramosCompletos,
+        totalTramos: of.tramos.length,
+        pulgadasTotales,
+        pulgadasEjecutadas,
+        pulgadasEqTotales: Math.round(pulgadasEqTotales * 10) / 10,
+        pulgadasEqEjecutadas: Math.round(pulgadasEqEjecutadas * 10) / 10,
+        roscasTotales,
+        roscasEjecutadas,
+        docsTotales,
+        docsCargados,
+        docsPct: docsTotales ? Math.round((docsCargados / docsTotales) * 100) : 0,
+        hhRealesTotales,
+        hhPorPulgada,
+        hhPorPulgadaEq,
+        totalPersonas
+      };
+    }
+
+    function showToast(title, message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const id = 'toast-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+      const badgeStyles = {
+        success: 'border-emerald-500/40 bg-[var(--card)] text-[var(--foreground)]',
+        warning: 'border-amber-500/40 bg-[var(--card)] text-[var(--foreground)]',
+        error: 'border-rose-500/40 bg-[var(--card)] text-[var(--foreground)]',
+        info: 'border-sky-500/40 bg-[var(--card)] text-[var(--foreground)]'
+      };
+      const dotColors = {
+        success: 'bg-emerald-500',
+        warning: 'bg-amber-500',
+        error: 'bg-rose-500',
+        info: 'bg-sky-500'
+      };
+
+      const el = document.createElement('div');
+      el.id = id;
+      el.className = `pointer-events-auto border-2 ${badgeStyles[type] || badgeStyles.info} rounded-xl p-3.5 shadow-xl flex items-start gap-3 transition-all`;
+      el.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${dotColors[type] || dotColors.info}"></span>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-semibold text-[var(--foreground)]">${title}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">${message}</div>
+        </div>
+        <button onclick="document.getElementById('${id}')?.remove()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-1.5 py-0.5 cursor-pointer">✕</button>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) target.remove();
+      }, 5500);
+    }
+
+    // =========================================================================
+    // 3. NAVEGACIÓN Y RENDER PRINCIPAL
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      renderApp();
+    }
+
+    function selectOF(ofId) {
+      state.activeOfId = ofId;
+      state.bridgeFilterStatus = 'Todos';
+      state.bridgeFilterType = 'Todos';
+      renderApp();
+    }
+
+    function selectValve(valveId) {
+      state.activeValveId = valveId;
+      renderApp();
+    }
+
+    function selectRepair(repairId) {
+      state.activeRepairId = repairId;
+      renderApp();
+    }
+
+    function resetDemo() {
+      state = cloneData(INITIAL_DATA);
+      closeAllModals();
+      renderApp();
+      showToast('Demo restablecida', 'Todos los tableros volvieron al estado inicial.', 'info');
+    }
+
+    function closeAllModals() {
+      ['doc-drawer-backdrop', 'end-modal-backdrop', 'ai-modal-backdrop', 'databook-modal-backdrop', 'repair-report-modal-backdrop'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    function updateNavAppearance() {
+      const tabs = ['puentes', 'horas', 'valvulas', 'reparacion'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!btn) return;
+        if (state.activeTab === t) {
+          btn.className = 'tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm';
+        } else {
+          btn.className = 'tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold transition cursor-pointer bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85';
+        }
+      });
+
+      const of = getCurrentOF();
+      const m = computeOfMetrics(of);
+      const val = getCurrentValve();
+      const rep = getCurrentRepair();
+
+      const badgePuentes = document.getElementById('nav-badge-puentes');
+      const badgeHoras = document.getElementById('nav-badge-horas');
+      const badgeValvulas = document.getElementById('nav-badge-valvulas');
+      const badgeRep = document.getElementById('nav-badge-reparacion');
+      if (badgePuentes) badgePuentes.textContent = `${m.tramosCompletos}/${m.totalTramos} OK`;
+      if (badgeHoras) badgeHoras.textContent = `${m.hhRealesTotales} HH`;
+      if (badgeValvulas) badgeValvulas.textContent = val.id;
+      if (badgeRep) badgeRep.textContent = rep.id.replace('OR-2026-', 'OR-');
+    }
+
+    function renderApp() {
+      updateNavAppearance();
+      const main = document.getElementById('main-content');
+      if (state.activeTab === 'puentes') {
+        main.innerHTML = renderTabPuentes();
+      } else if (state.activeTab === 'horas') {
+        main.innerHTML = renderTabHoras();
+      } else if (state.activeTab === 'valvulas') {
+        main.innerHTML = renderTabValvulas();
+      } else {
+        main.innerHTML = renderTabReparacion();
+      }
+    }
+
+    // =========================================================================
+    // 4. TAB 1: PUENTES DE PRODUCCIÓN (CON PULG. EQUIVALENTES Y END EDITABLE)
+    // =========================================================================
+    function renderTabPuentes() {
+      const of = getCurrentOF();
+      const m = computeOfMetrics(of);
+
+      const ofSelectorHtml = state.ordenesFabricacion.map(item => {
+        const active = item.id === of.id;
+        return `
+          <button onclick="selectOF('${item.id}')" class="text-left p-3.5 rounded-xl border transition cursor-pointer ${
+            active
+              ? 'bg-[var(--card)] border-[var(--primary)] ring-2 ring-sky-500/25'
+              : 'bg-[var(--card)] border-[var(--border)] opacity-80 hover:opacity-100'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${active ? 'bg-sky-500/15 text-sky-500 border border-sky-500/30' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${item.id}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Entrega: ${item.fechaEntrega}</span>
+            </div>
+            <div class="text-sm md:text-base font-semibold text-[var(--foreground)] mt-2">${item.nombre}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Cliente: ${item.cliente} · ${item.norma} · PH: ${item.presionPH}</div>
+          </button>
+        `;
+      }).join('');
+
+      const weldPct = m.pulgadasTotales > 0 ? Math.round((m.pulgadasEjecutadas / m.pulgadasTotales) * 100) : 0;
+      const threadPct = m.roscasTotales > 0 ? Math.round((m.roscasEjecutadas / m.roscasTotales) * 100) : 0;
+
+      const filteredTramos = of.tramos.filter(t => {
+        const status = getTramoOverallStatus(t);
+        const matchStatus = state.bridgeFilterStatus === 'Todos' || status === state.bridgeFilterStatus;
+        const matchType =
+          state.bridgeFilterType === 'Todos' ||
+          (state.bridgeFilterType === 'Soldado' && t.tipo === 'Soldado') ||
+          (state.bridgeFilterType === 'Roscado/Mixto' && (t.tipo === 'Roscado NPT' || t.tipo.includes('Mixto')));
+        return matchStatus && matchType;
+      });
+
+      const tramosHtml = filteredTramos.map(tramo => {
+        const status = getTramoOverallStatus(tramo);
+        const docsLoaded = tramo.documentos.filter(d => d.cargado).length;
+        const docsTotal = tramo.documentos.length;
+        const docsComplete = docsLoaded === docsTotal;
+        const tramoWeldPct = tramo.pulgadasTotales > 0 ? Math.round((tramo.pulgadasEjecutadas / tramo.pulgadasTotales) * 100) : 0;
+        const tramoThreadPct = tramo.roscasTotales > 0 ? Math.round((tramo.roscasEjecutadas / tramo.roscasTotales) * 100) : 0;
+        const factor = tramo.factorEquivalente || 1;
+        const tramoEqExec = (tramo.pulgadasEjecutadas * factor).toFixed(1);
+        const tramoEqTot = (tramo.pulgadasTotales * factor).toFixed(1);
+
+        const endSummary = computeEndSummary(tramo);
+
+        const prevHitosOk =
+          tramo.hitos.soldaduraRoscado === 'Aprobado' &&
+          tramo.hitos.pruebaValvulas === 'Aprobado' &&
+          tramo.hitos.pruebaHidraulica === 'Aprobado' &&
+          tramo.hitos.pintura === 'Aprobado';
+        const canLiberar = prevHitosOk && docsComplete;
+
+        const hitosConfig = [
+          { key: 'soldaduraRoscado', label: tramo.esSoldado && !tramo.esRoscado ? '1. Soldadura' : (!tramo.esSoldado ? '1. Roscado NPT' : '1. Soldadura / Roscado'), sub: tramo.esSoldado ? `${tramo.pulgadasEjecutadas}" dir. / ${tramoEqExec}" eq.` : `${tramo.roscasEjecutadas}/${tramo.roscasTotales} un.` },
+          { key: 'pruebaValvulas', label: '2. Prueba Válvulas', sub: 'Montaje y estanqueidad' },
+          { key: 'pruebaHidraulica', label: '3. Prueba Hidráulica', sub: of.presionPH },
+          { key: 'pintura', label: '4. Pintura', sub: 'Sa 2½ · Epoxi/PU' },
+          { key: 'liberacionFinal', label: '5. Liberación Final', sub: canLiberar ? 'Listo para liberar' : 'Requiere hitos + docs' }
+        ];
+
+        const hitosHtml = hitosConfig.map(hc => {
+          const val = tramo.hitos[hc.key];
+          const isLock = hc.key === 'liberacionFinal' && !canLiberar && val !== 'Aprobado';
+          return `
+            <button onclick="cycleTramoHito('${tramo.id}', '${hc.key}')" class="text-left p-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer flex flex-col justify-between gap-1.5">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-xs font-semibold text-[var(--foreground)] leading-tight">${hc.label}</span>
+                ${isLock ? '<span class="text-xs text-amber-500" title="Bloqueado hasta completar etapas y documentos">🔒</span>' : ''}
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${hc.sub}</div>
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusBadgeClass(val)}">${val}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        const endPillsHtml = endSummary ? endSummary.map(es => `
+          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${
+            es.pct === 0
+              ? 'bg-[var(--secondary)] text-[var(--muted-foreground)] border-[var(--border)]'
+              : es.rejectedCount > 0
+                ? 'bg-rose-500/15 text-rose-500 border-rose-500/30'
+                : es.ok
+                  ? 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30'
+                  : 'bg-amber-500/15 text-amber-500 border-amber-500/30'
+          }">
+            ${es.label}: ${es.pct}% ${es.pct > 0 ? `(${es.approvedCount}/${es.requiredCount} req.)` : ''}
+          </span>
+        `).join('') : '';
+
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 md:p-5 space-y-4 shadow-sm">
+            <!-- Header Tramo -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] tabular-nums">${tramo.id}</span>
+                  <h3 class="text-base font-bold text-[var(--foreground)]">${tramo.nombre}</h3>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-500 border border-sky-500/30">${tramo.tipo}</span>
+                  ${tramo.esSoldado ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">${tramo.schedule} · Factor Eq: ${factor.toFixed(2)}x</span>` : ''}
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusBadgeClass(status)}">${status}</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap gap-x-4 gap-y-1">
+                  ${tramo.esSoldado ? `<span><strong>WPS:</strong> ${tramo.wps}</span><span><strong>Soldador:</strong> ${tramo.soldador}</span><span><strong>Criterio END:</strong> ${tramo.endConfig.normaCriterio}</span>` : ''}
+                  <span><strong>Cañista:</strong> ${tramo.canista}</span>
+                  ${tramo.detalleRoscado ? `<span><strong>Roscado:</strong> ${tramo.detalleRoscado}</span>` : ''}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                ${tramo.esSoldado ? `
+                  <button onclick="openEndModal('${tramo.id}')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs md:text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
+                    <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                    </svg>
+                    Configurar END (%) y Juntas
+                  </button>
+                ` : ''}
+                <button onclick="openDocDrawer('${tramo.id}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold border transition cursor-pointer ${
+                  docsComplete
+                    ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30 hover:bg-emerald-500/20'
+                    : 'bg-amber-500/15 text-amber-500 border-amber-500/30 hover:bg-amber-500/25'
+                }">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  Documentación (${docsLoaded}/${docsTotal})
+                </button>
+              </div>
+            </div>
+
+            <!-- Medición Soldadura (Directas + Equivalentes) / Roscado -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${tramo.esSoldado ? `
+                <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="space-y-0.5">
+                      <div class="text-xs font-semibold text-[var(--foreground)]">Soldadura (${tramo.juntasTotales} juntas de Ø ${tramo.diametroPaso}" · ${tramo.schedule})</div>
+                      <div class="text-xs text-[var(--muted-foreground)] tabular-nums">
+                        <strong class="text-[var(--foreground)]">Directas:</strong> ${tramo.pulgadasEjecutadas}" / ${tramo.pulgadasTotales}" (${tramoWeldPct}%) ·
+                        <strong class="text-sky-500">Equivalentes (${factor.toFixed(2)}x):</strong> ${tramoEqExec}" / ${tramoEqTot}" eq.
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button onclick="adjustWeldInches('${tramo.id}', -${tramo.diametroPaso})" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-80 cursor-pointer" title="Restar 1 junta">-${tramo.diametroPaso}"</button>
+                      <button onclick="adjustWeldInches('${tramo.id}', ${tramo.diametroPaso})" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer" title="Avanzar 1 junta soldada">+${tramo.diametroPaso}" (1 junta)</button>
+                    </div>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                    <div class="h-full bg-[var(--primary)] transition-all" style="width: ${tramoWeldPct}%"></div>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${tramo.esSoldado ? `
+                <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-[var(--foreground)]">Plan de END Exigido (% sobre juntas)</span>
+                    <button onclick="openEndModal('${tramo.id}')" class="text-xs font-semibold text-sky-500 hover:underline cursor-pointer">Editar % / Ver Mapa →</button>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${endPillsHtml}
+                  </div>
+                </div>
+              ` : ''}
+
+              ${tramo.esRoscado ? `
+                <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${!tramo.esSoldado ? 'md:col-span-2' : ''}">
+                  <div class="flex-1 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold text-[var(--foreground)]">Uniones Roscadas NPT</span>
+                      <span class="font-bold tabular-nums text-[var(--foreground)]">${tramo.roscasEjecutadas} / ${tramo.roscasTotales} uniones (${tramoThreadPct}%)</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                      <div class="h-full bg-emerald-500 transition-all" style="width: ${tramoThreadPct}%"></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="adjustThreads('${tramo.id}', -1)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-80 cursor-pointer">-1</button>
+                    <button onclick="adjustThreads('${tramo.id}', 1)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:opacity-90 cursor-pointer">+1 rosca</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Los 5 Hitos Clave -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                <span class="font-semibold text-[var(--foreground)]">Hitos de Control y Liberación del Tramo</span>
+                <span>Hacé clic en cualquier hito para cambiar su estado</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                ${hitosHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section class="space-y-5">
+          <!-- Selector de OF + Botón Data Book -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base md:text-lg font-bold text-[var(--foreground)]">Órdenes de Fabricación — Puentes de Producción y Medición</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Control de pulgadas directas y equivalentes por Schedule, configuración editable de % de END (RX/UT/LP/PM), mapa de juntas y Data Book.</p>
+            </div>
+            <button onclick="openBridgeDataBookModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              Índice Data Book del Puente (${m.docsPct}%)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${ofSelectorHtml}
+          </div>
+
+          <!-- KPI Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Avance General del Puente</div>
+              <div class="text-2xl font-bold tabular-nums text-[var(--foreground)]">${m.avancePct}%</div>
+              <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div class="h-full bg-[var(--primary)] transition-all" style="width: ${m.avancePct}%"></div>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${m.hitosAprobados} de ${m.totalHitos} hitos aprobados</div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Tramos Completos</div>
+              <div class="text-2xl font-bold tabular-nums text-[var(--foreground)]">${m.tramosCompletos} / ${m.totalTramos}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Liberados con END, PH, pintura y carpeta</div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-1.5" title="Pulgadas Equivalentes = Pulgadas Directas × Factor de espesor/Schedule">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Pulgadas de Soldadura</div>
+              <div class="text-xl font-bold tabular-nums text-[var(--foreground)]">${m.pulgadasEjecutadas}" / ${m.pulgadasTotales}" dir.</div>
+              <div class="text-sm font-bold tabular-nums text-sky-500">${m.pulgadasEqEjecutadas}" / ${m.pulgadasEqTotales}" eq.</div>
+              <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div class="h-full bg-sky-500 transition-all" style="width: ${weldPct}%"></div>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${weldPct}% diametral · ajustado por Schedule</div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Uniones Roscadas NPT</div>
+              <div class="text-2xl font-bold tabular-nums text-[var(--foreground)]">${m.roscasEjecutadas} / ${m.roscasTotales}</div>
+              <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div class="h-full bg-emerald-500 transition-all" style="width: ${threadPct}%"></div>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${threadPct}% uniones torqueadas</div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Estado Data Book</div>
+              <div class="text-2xl font-bold tabular-nums text-[var(--foreground)]">${m.docsPct}%</div>
+              <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div class="h-full bg-amber-500 transition-all" style="width: ${m.docsPct}%"></div>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${m.docsCargados} de ${m.docsTotales} PDFs cargados</div>
+            </div>
+          </div>
+
+          <!-- Filtros de Tramos -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-1">Estado:</span>
+              ${['Todos', 'Completo', 'En Proceso', 'Pendiente'].map(st => `
+                <button onclick="setBridgeFilter('status', '${st}')" class="px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition ${
+                  state.bridgeFilterStatus === st
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]'
+                }">${st}</button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-1">Tipo:</span>
+              ${['Todos', 'Soldado', 'Roscado/Mixto'].map(tp => `
+                <button onclick="setBridgeFilter('type', '${tp}')" class="px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition ${
+                  state.bridgeFilterType === tp
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]'
+                }">${tp}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Lista de Tramos -->
+          <div class="space-y-4">
+            ${tramosHtml || '<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center text-sm text-[var(--muted-foreground)]">No hay tramos que coincidan con el filtro seleccionado.</div>'}
+          </div>
+        </section>
+      `;
+    }
+
+    function setBridgeFilter(kind, value) {
+      if (kind === 'status') state.bridgeFilterStatus = value;
+      if (kind === 'type') state.bridgeFilterType = value;
+      renderApp();
+    }
+
+    function syncJointsFromInches(tramo) {
+      if (!tramo.juntas || !tramo.diametroPaso) return;
+      const targetWelded = Math.round(tramo.pulgadasEjecutadas / tramo.diametroPaso);
+      tramo.juntas.forEach((j, idx) => {
+        j.estadoSoldadura = idx < targetWelded ? 'Soldada' : 'Pendiente';
+        if (j.estadoSoldadura === 'Soldada' && j.soldador === 'Por asignar') {
+          j.soldador = tramo.soldador.split(' ')[0] || 'S-01';
+        }
+      });
+    }
+
+    function syncInchesFromJoints(tramo) {
+      if (!tramo.juntas) return;
+      const weldedCount = tramo.juntas.filter(j => j.estadoSoldadura === 'Soldada').length;
+      tramo.pulgadasEjecutadas = weldedCount * tramo.diametroPaso;
+      if (tramo.pulgadasEjecutadas === tramo.pulgadasTotales && (!tramo.esRoscado || tramo.roscasEjecutadas === tramo.roscasTotales)) {
+        tramo.hitos.soldaduraRoscado = 'Aprobado';
+      } else if (tramo.pulgadasEjecutadas > 0 && tramo.hitos.soldaduraRoscado === 'Pendiente') {
+        tramo.hitos.soldaduraRoscado = 'En Curso';
+      }
+    }
+
+    function adjustWeldInches(tramoId, delta) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      if (!tramo || !tramo.esSoldado) return;
+
+      const next = Math.max(0, Math.min(tramo.pulgadasTotales, tramo.pulgadasEjecutadas + delta));
+      tramo.pulgadasEjecutadas = next;
+      syncJointsFromInches(tramo);
+
+      if (next === tramo.pulgadasTotales && (!tramo.esRoscado || tramo.roscasEjecutadas === tramo.roscasTotales)) {
+        tramo.hitos.soldaduraRoscado = 'Aprobado';
+        showToast(`${tramo.id}: Soldadura completada`, `Se alcanzaron ${tramo.pulgadasTotales}" dir. (${(tramo.pulgadasTotales * (tramo.factorEquivalente || 1)).toFixed(1)}" eq.).`, 'success');
+      } else if (next > 0 && tramo.hitos.soldaduraRoscado === 'Pendiente') {
+        tramo.hitos.soldaduraRoscado = 'En Curso';
+      }
+      renderApp();
+    }
+
+    function adjustThreads(tramoId, delta) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      if (!tramo || !tramo.esRoscado) return;
+
+      const next = Math.max(0, Math.min(tramo.roscasTotales, tramo.roscasEjecutadas + delta));
+      tramo.roscasEjecutadas = next;
+
+      if (next === tramo.roscasTotales && (!tramo.esSoldado || tramo.pulgadasEjecutadas === tramo.pulgadasTotales)) {
+        tramo.hitos.soldaduraRoscado = 'Aprobado';
+        showToast(`${tramo.id}: Roscado completado`, `Se completaron las ${tramo.roscasTotales} uniones roscadas NPT.`, 'success');
+      } else if (next > 0 && tramo.hitos.soldaduraRoscado === 'Pendiente') {
+        tramo.hitos.soldaduraRoscado = 'En Curso';
+      }
+      renderApp();
+    }
+
+    function cycleTramoHito(tramoId, hitoKey) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      if (!tramo) return;
+
+      const current = tramo.hitos[hitoKey];
+      const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(current) + 1) % STATUS_CYCLE.length];
+
+      if (hitoKey === 'liberacionFinal' && (next === 'Aprobado' || next === 'En Curso')) {
+        const missingHitos = [];
+        if (tramo.hitos.soldaduraRoscado !== 'Aprobado') missingHitos.push('Soldadura/Roscado');
+        if (tramo.hitos.pruebaValvulas !== 'Aprobado') missingHitos.push('Prueba de Válvulas');
+        if (tramo.hitos.pruebaHidraulica !== 'Aprobado') missingHitos.push('Prueba Hidráulica');
+        if (tramo.hitos.pintura !== 'Aprobado') missingHitos.push('Pintura');
+
+        const missingDocs = tramo.documentos.filter(d => !d.cargado).map(d => d.nombre);
+
+        if (missingHitos.length > 0 || missingDocs.length > 0) {
+          let reasons = [];
+          if (missingHitos.length > 0) reasons.push(`<strong>Hitos pendientes:</strong> ${missingHitos.join(', ')}`);
+          if (missingDocs.length > 0) reasons.push(`<strong>Docs faltantes (${missingDocs.length}):</strong> ${missingDocs.join(', ')}`);
+          showToast(
+            `Bloqueo de Calidad en ${tramo.id}`,
+            `No se puede aprobar la Liberación Final todavía. ${reasons.join(' | ')}`,
+            'warning'
+          );
+          return;
+        }
+      }
+
+      tramo.hitos[hitoKey] = next;
+      if (hitoKey === 'liberacionFinal' && next === 'Aprobado') {
+        showToast(`${tramo.id} Liberado`, `Tramo marcado como Completo con 100% de hitos y Data Book verificado.`, 'success');
+      }
+      renderApp();
+    }
+
+    // =========================================================================
+    // 4B. MODAL CONFIGURADOR DE END (%) Y MAPA DE JUNTAS INDIVIDUALES
+    // =========================================================================
+    let activeEndTramoId = null;
+
+    function openEndModal(tramoId) {
+      activeEndTramoId = tramoId;
+      renderEndModal();
+      document.getElementById('end-modal-backdrop').classList.remove('hidden');
+    }
+
+    function renderEndModal() {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === activeEndTramoId);
+      if (!tramo) return;
+
+      const summary = computeEndSummary(tramo) || [];
+      const factor = tramo.factorEquivalente || 1;
+      const methodsConfig = [
+        { key: 'rxPct', label: 'Radiografía Industrial (RX)', short: 'RX' },
+        { key: 'utPct', label: 'Ultrasonido (UT)', short: 'UT' },
+        { key: 'lpPct', label: 'Líquidos Penetrantes (LP)', short: 'LP' },
+        { key: 'pmPct', label: 'Partículas Magnéticas (PM)', short: 'PM' }
+      ];
+
+      const endControlsHtml = methodsConfig.map((mc, idx) => {
+        const val = tramo.endConfig[mc.key] || 0;
+        const stat = summary[idx];
+        const req = stat ? stat.requiredCount : 0;
+        const app = stat ? stat.approvedCount : 0;
+        const rej = stat ? stat.rejectedCount : 0;
+        return `
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[var(--foreground)]">${mc.label}</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${
+                val === 0
+                  ? 'bg-[var(--secondary)] text-[var(--muted-foreground)]'
+                  : rej > 0
+                    ? 'bg-rose-500/15 text-rose-500 border border-rose-500/30'
+                    : app >= req
+                      ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
+                      : 'bg-amber-500/15 text-amber-500 border border-amber-500/30'
+              }">
+                ${val === 0 ? 'No exigido' : `${app}/${req} juntas OK`}
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[0, 10, 20, 50, 100].map(p => `
+                <button onclick="updateTramoEndPct('${tramo.id}', '${mc.key}', ${p})" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
+                  val === p
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]'
+                }">${p}%</button>
+              `).join('')}
+              <input type="number" min="0" max="100" value="${val}" onchange="updateTramoEndPct('${tramo.id}', '${mc.key}', this.value)" class="w-16 px-2 py-1 rounded-lg text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] tabular-nums" title="Porcentaje personalizado" />
+              <span class="text-xs text-[var(--muted-foreground)]">%</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">
+              Exigencia: <strong class="text-[var(--foreground)]">${req}</strong> de ${tramo.juntasTotales} juntas (redondeo hacia arriba).
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const jointsRowsHtml = tramo.juntas.map(j => `
+        <tr class="border-t border-[var(--border)]">
+          <td class="py-2.5 pr-3 text-xs font-bold tabular-nums text-[var(--foreground)]">${j.id}</td>
+          <td class="py-2.5 pr-3 text-xs tabular-nums text-[var(--muted-foreground)]">Ø ${j.diametro}"</td>
+          <td class="py-2.5 pr-3">
+            <button onclick="toggleJointType('${tramo.id}', '${j.id}')" class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">${j.tipoUnion}</button>
+          </td>
+          <td class="py-2.5 pr-3">
+            <button onclick="toggleJointWeld('${tramo.id}', '${j.id}')" class="px-2.5 py-0.5 rounded-full text-xs font-semibold cursor-pointer ${getStatusBadgeClass(j.estadoSoldadura)}">${j.estadoSoldadura}</button>
+          </td>
+          <td class="py-2.5 pr-3">
+            <input type="text" value="${j.soldador}" onchange="updateJointWelder('${tramo.id}', '${j.id}', this.value)" class="w-24 px-2 py-1 rounded-lg text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]" />
+          </td>
+          ${['rx', 'ut', 'lp', 'pm'].map(mKey => `
+            <td class="py-2.5 pr-2">
+              <button onclick="cycleJointEnd('${tramo.id}', '${j.id}', '${mKey}')" class="px-2.5 py-0.5 rounded-full text-xs font-semibold cursor-pointer ${getStatusBadgeClass(j[mKey])}">${j[mKey]}</button>
+            </td>
+          `).join('')}
+        </tr>
+      `).join('');
+
+      document.getElementById('end-modal-panel').innerHTML = `
+        <div class="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-500">${of.id} · ${tramo.id} · ${tramo.schedule}</span>
+            <h3 class="text-lg font-bold text-[var(--foreground)]">Configurador de END (%), Factor Equivalente y Mapa de Juntas</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${tramo.nombre} — Editá los porcentajes exigidos (ej. 10%, 20%, 100%) y registrá el resultado junta por junta.</p>
+          </div>
+          <button onclick="closeAllModals()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Cerrar ✕</button>
+        </div>
+
+        <!-- Factor Equivalente & Criterio -->
+        <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="text-xs">
+              <span class="font-semibold text-[var(--foreground)]">Schedule / Factor Pulg. Equivalente:</span>
+              <span class="text-sky-500 font-bold ml-1 tabular-nums">${(tramo.pulgadasEjecutadas * factor).toFixed(1)}" / ${(tramo.pulgadasTotales * factor).toFixed(1)}" eq.</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${[
+                { label: 'Sch 40 (1.00x)', sch: 'Sch 40', f: 1.00 },
+                { label: 'Sch 80 (1.35x)', sch: 'Sch 80', f: 1.35 },
+                { label: 'Sch 160 (1.85x)', sch: 'Sch 160', f: 1.85 }
+              ].map(opt => `
+                <button onclick="updateTramoFactor('${tramo.id}', '${opt.sch}', ${opt.f})" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
+                  Math.abs(factor - opt.f) < 0.01
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]'
+                }">${opt.label}</button>
+              `).join('')}
+              <input type="number" step="0.05" min="0.5" max="4" value="${factor}" onchange="updateTramoFactor('${tramo.id}', tramoCustomSchedule('${tramo.id}'), this.value)" class="w-20 px-2 py-1 rounded-lg text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] tabular-nums" title="Factor personalizado" />
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)]">Norma:</label>
+            <input type="text" value="${tramo.endConfig.normaCriterio}" onchange="updateTramoNorma('${tramo.id}', this.value)" class="px-2.5 py-1 rounded-lg text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]" />
+          </div>
+        </div>
+
+        <!-- Selectores de % END -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${endControlsHtml}
+        </div>
+
+        <!-- Mapa de Juntas Individuales -->
+        <div class="space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-[var(--foreground)]">Mapa de Juntas de Soldadura (${tramo.juntas.length} juntas)</h4>
+            <span class="text-xs text-[var(--muted-foreground)]">Clic en RX/UT/LP/PM para rotar: N/A → Pendiente → Aprobado → Rechazo/Reparación</span>
+          </div>
+          <div class="overflow-x-auto border border-[var(--border)] rounded-xl p-3 bg-[var(--content)]">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="text-xs text-[var(--muted-foreground)]">
+                  <th class="pb-2 pr-3 font-semibold">Junta</th>
+                  <th class="pb-2 pr-3 font-semibold">Ø</th>
+                  <th class="pb-2 pr-3 font-semibold">Tipo</th>
+                  <th class="pb-2 pr-3 font-semibold">Soldadura</th>
+                  <th class="pb-2 pr-3 font-semibold">Cuño</th>
+                  <th class="pb-2 pr-2 font-semibold">RX</th>
+                  <th class="pb-2 pr-2 font-semibold">UT</th>
+                  <th class="pb-2 pr-2 font-semibold">LP</th>
+                  <th class="pb-2 font-semibold">PM</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${jointsRowsHtml}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function tramoCustomSchedule(tramoId) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      return tramo ? tramo.schedule : 'Custom';
+    }
+
+    function updateTramoFactor(tramoId, schedule, factorVal) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      if (!tramo) return;
+      const parsed = Math.max(0.5, Math.min(5, parseFloat(factorVal) || 1));
+      tramo.schedule = schedule;
+      tramo.factorEquivalente = parsed;
+      renderEndModal();
+      renderApp();
+    }
+
+    function updateTramoNorma(tramoId, val) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      if (!tramo) return;
+      tramo.endConfig.normaCriterio = val.trim() || 'ASME B31.3';
+      renderApp();
+    }
+
+    function updateTramoEndPct(tramoId, pctKey, newVal) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      if (!tramo) return;
+      const pct = Math.max(0, Math.min(100, parseInt(newVal, 10) || 0));
+      tramo.endConfig[pctKey] = pct;
+
+      // Ajustar estados N/A / Pendiente automáticamente según la cantidad requerida
+      const methodMap = { rxPct: 'rx', utPct: 'ut', lpPct: 'lp', pmPct: 'pm' };
+      const jKey = methodMap[pctKey];
+      const reqCount = Math.ceil((tramo.juntasTotales * pct) / 100);
+      tramo.juntas.forEach((j, idx) => {
+        if (idx < reqCount) {
+          if (j[jKey] === 'N/A') j[jKey] = 'Pendiente';
+        } else {
+          if (j[jKey] === 'Pendiente') j[jKey] = 'N/A';
+        }
+      });
+
+      renderEndModal();
+      renderApp();
+    }
+
+    function toggleJointType(tramoId, jointId) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      const j = tramo?.juntas.find(x => x.id === jointId);
+      if (!j) return;
+      j.tipoUnion = j.tipoUnion === 'BW' ? 'SW' : 'BW';
+      renderEndModal();
+    }
+
+    function toggleJointWeld(tramoId, jointId) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      const j = tramo?.juntas.find(x => x.id === jointId);
+      if (!j) return;
+      j.estadoSoldadura = j.estadoSoldadura === 'Soldada' ? 'Pendiente' : 'Soldada';
+      if (j.estadoSoldadura === 'Soldada' && j.soldador === 'Por asignar') {
+        j.soldador = tramo.soldador.split(' ')[0] || 'S-01';
+      }
+      syncInchesFromJoints(tramo);
+      renderEndModal();
+      renderApp();
+    }
+
+    function updateJointWelder(tramoId, jointId, value) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      const j = tramo?.juntas.find(x => x.id === jointId);
+      if (!j) return;
+      j.soldador = value.trim() || 'Por asignar';
+    }
+
+    function cycleJointEnd(tramoId, jointId, mKey) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      const j = tramo?.juntas.find(x => x.id === jointId);
+      if (!j) return;
+      const cur = j[mKey];
+      const next = JOINT_END_CYCLE[(JOINT_END_CYCLE.indexOf(cur) + 1) % JOINT_END_CYCLE.length];
+      j[mKey] = next;
+      if (next === 'Rechazo/Reparación') {
+        showToast(`Rechazo registrado en ${tramo.id} · ${j.id}`, `Se marcó ${mKey.toUpperCase()} como Rechazo/Reparación. Queda trazado para re-ensayo.`, 'warning');
+      }
+      renderEndModal();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 5. TAB 2: HORAS HOMBRE (HH) & PRODUCTIVIDAD (DIRECTAS Y EQUIVALENTES)
+    // =========================================================================
+    function renderTabHoras() {
+      const of = getCurrentOF();
+      const m = computeOfMetrics(of);
+      const consumoPct = Math.round((m.hhRealesTotales / of.hhPresupuestadas) * 100);
+      const diffHH = of.hhPresupuestadas - m.hhRealesTotales;
+      const diffStatus = diffHH >= 0
+        ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">Margen disponible: +${diffHH} HH</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-500 border border-rose-500/30">Desvío: ${Math.abs(diffHH)} HH sobre presupuesto</span>`;
+
+      const rendDir = m.hhPorPulgada > 0 ? m.hhPorPulgada.toFixed(2) : '0.00';
+      const rendEq = m.hhPorPulgadaEq > 0 ? m.hhPorPulgadaEq.toFixed(2) : '0.00';
+      const mejorQueEstandarEq = m.hhPorPulgadaEq > 0 && m.hhPorPulgadaEq <= of.estandarTallerHHPorPulgadaEq;
+
+      const dotacionChips = of.dotacion.map(d => `
+        <span class="px-2.5 py-1 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+          <strong>${d.personas}</strong> ${d.rol}
+        </span>
+      `).join('');
+
+      const etapasBarsHtml = of.etapasHH.map(et => {
+        const pct = Math.min(130, Math.round((et.reales / et.presupuestadas) * 100));
+        const over = et.reales > et.presupuestadas;
+        return `
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="font-semibold text-[var(--foreground)]">${et.nombre}</span>
+                <span class="text-[var(--muted-foreground)] ml-1.5">(${et.especialidad})</span>
+              </div>
+              <div class="tabular-nums font-semibold ${over ? 'text-rose-500' : 'text-[var(--foreground)]'}">
+                ${et.reales} HH / ${et.presupuestadas} HH pres. (${Math.round((et.reales / et.presupuestadas) * 100)}%)
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div class="h-full transition-all ${over ? 'bg-rose-500' : 'bg-[var(--primary)]'}" style="width: ${Math.min(100, pct)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const partesRowsHtml = of.partesDiarios.slice().reverse().map(p => `
+        <tr class="border-t border-[var(--border)]">
+          <td class="py-2.5 pr-3 text-xs tabular-nums text-[var(--muted-foreground)]">${p.fecha}</td>
+          <td class="py-2.5 pr-3 text-xs font-semibold text-[var(--foreground)]">${p.tramo}</td>
+          <td class="py-2.5 pr-3 text-xs text-[var(--foreground)]">${p.especialidad}</td>
+          <td class="py-2.5 pr-3 text-xs tabular-nums text-[var(--muted-foreground)]">${p.personas} pers. × ${p.horasPorPersona} hs</td>
+          <td class="py-2.5 pr-3 text-xs font-bold tabular-nums text-sky-500">+${p.totalHH} HH</td>
+          <td class="py-2.5 text-xs text-[var(--muted-foreground)]">${p.nota || '—'}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <section class="space-y-5">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base md:text-lg font-bold text-[var(--foreground)]">Control de Horas Hombre (HH), Dotación y Productividad</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Costos en horas reales vs. presupuesto y rendimiento por pulgada directa y pulgada equivalente.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${state.ordenesFabricacion.map(item => `
+                <button onclick="selectOF('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition ${
+                  item.id === of.id
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]'
+                }">${item.id}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Horas Hombre (HH) Totales</div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-bold tabular-nums text-[var(--foreground)]">${m.hhRealesTotales} HH</span>
+                <span class="text-xs text-[var(--muted-foreground)]">/ ${of.hhPresupuestadas} pres. (${consumoPct}%)</span>
+              </div>
+              <div>${diffStatus}</div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Personal Asignado (Dotación)</div>
+              <div class="text-2xl font-bold tabular-nums text-[var(--foreground)]">${m.totalPersonas} personas</div>
+              <div class="flex flex-wrap gap-1.5 pt-1">${dotacionChips}</div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Tiempo de Fabricación</div>
+              <div class="text-2xl font-bold tabular-nums text-[var(--foreground)]">${of.diasHabiles} días hábiles</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${of.horasRelojPlanta} hs reloj de planta · Entrega: ${of.fechaEntrega}</div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-1.5">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Rendimiento de Soldadura</div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-xl font-bold tabular-nums text-[var(--foreground)]">${rendDir}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">HH / pulg. dir.</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-lg font-bold tabular-nums text-sky-500">${rendEq}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">HH / pulg. eq.</span>
+              </div>
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${mejorQueEstandarEq ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-500 border border-amber-500/30'}">
+                  Estándar Eq: ${of.estandarTallerHHPorPulgadaEq.toFixed(2)} HH/pulg eq.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-[var(--foreground)]">Desglose de Horas Hombre por Etapa</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">${of.id}</span>
+              </div>
+              <div class="space-y-4">
+                ${etapasBarsHtml}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+              <div>
+                <h3 class="text-base font-bold text-[var(--foreground)]">Cargar Parte Diario de Horas</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Simulá la carga de un parte diario y mirá cómo recalculan los KPIs al instante.</p>
+              </div>
+              <form onsubmit="submitDailyHours(event)" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-[var(--foreground)] mb-1">Tramo</label>
+                    <select id="hh-tramo" class="w-full px-3 py-2 rounded-xl text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">
+                      ${of.tramos.map(t => `<option value="${t.id}">${t.id} — ${t.nombre.slice(0, 26)}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-[var(--foreground)] mb-1">Especialidad</label>
+                    <select id="hh-especialidad" class="w-full px-3 py-2 rounded-xl text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">
+                      <option value="Soldador Calificado">Soldador Calificado</option>
+                      <option value="Cañista">Cañista</option>
+                      <option value="Amolador / Ayudante">Amolador / Ayudante</option>
+                      <option value="Pintor Industrial">Pintor Industrial</option>
+                      <option value="Inspector Calidad / Nivel II">Inspector Calidad / Nivel II</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-[var(--foreground)] mb-1">Etapa de Fabricación</label>
+                  <select id="hh-etapa" class="w-full px-3 py-2 rounded-xl text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">
+                    ${of.etapasHH.map(e => `<option value="${e.id}">${e.nombre}</option>`).join('')}
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-[var(--foreground)] mb-1">Cant. Personas</label>
+                    <input id="hh-personas" type="number" min="1" max="15" value="2" oninput="updateHHPreview()" class="w-full px-3 py-2 rounded-xl text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-[var(--foreground)] mb-1">Horas por Persona</label>
+                    <input id="hh-horas" type="number" min="0.5" max="16" step="0.5" value="4" oninput="updateHHPreview()" class="w-full px-3 py-2 rounded-xl text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] tabular-nums" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-[var(--foreground)] mb-1">Observación / Tarea realizada</label>
+                  <input id="hh-nota" type="text" placeholder="Ej: Terminación juntas J-09 y J-10" class="w-full px-3 py-2 rounded-xl text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]" />
+                </div>
+
+                <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-between text-xs">
+                  <span class="text-[var(--muted-foreground)]">Total a registrar en el proyecto:</span>
+                  <span id="hh-preview-total" class="text-sm font-bold text-sky-500 tabular-nums">8 HH</span>
+                </div>
+
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl text-xs md:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer shadow-sm">
+                  Registrar Horas en Tablero
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+            <h3 class="text-base font-bold text-[var(--foreground)]">Últimos Partes Diarios Cargados (${of.partesDiarios.length})</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="text-xs text-[var(--muted-foreground)]">
+                    <th class="pb-2 pr-3 font-semibold">Fecha</th>
+                    <th class="pb-2 pr-3 font-semibold">Tramo</th>
+                    <th class="pb-2 pr-3 font-semibold">Especialidad</th>
+                    <th class="pb-2 pr-3 font-semibold">Cálculo</th>
+                    <th class="pb-2 pr-3 font-semibold">Total HH</th>
+                    <th class="pb-2 font-semibold">Observación</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${partesRowsHtml}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function updateHHPreview() {
+      const p = parseFloat(document.getElementById('hh-personas')?.value || 0);
+      const h = parseFloat(document.getElementById('hh-horas')?.value || 0);
+      const el = document.getElementById('hh-preview-total');
+      if (el) el.textContent = `${(p * h).toFixed(1).replace('.0', '')} HH`;
+    }
+
+    function submitDailyHours(event) {
+      event.preventDefault();
+      const of = getCurrentOF();
+      const tramo = document.getElementById('hh-tramo').value;
+      const especialidad = document.getElementById('hh-especialidad').value;
+      const etapaId = document.getElementById('hh-etapa').value;
+      const personas = parseFloat(document.getElementById('hh-personas').value || 1);
+      const horasPorPersona = parseFloat(document.getElementById('hh-horas').value || 1);
+      const nota = document.getElementById('hh-nota').value.trim();
+
+      const totalHH = Math.round(personas * horasPorPersona * 10) / 10;
+      const etapa = of.etapasHH.find(e => e.id === etapaId);
+      if (etapa) {
+        etapa.reales = Math.round((etapa.reales + totalHH) * 10) / 10;
+      }
+
+      of.partesDiarios.push({
+        id: Date.now(),
+        fecha: '04/12/2026',
+        tramo,
+        etapa: etapa ? etapa.nombre : etapaId,
+        especialidad,
+        personas,
+        horasPorPersona,
+        totalHH,
+        nota: nota || 'Carga de parte diario en taller'
+      });
+
+      renderApp();
+      showToast('Parte diario registrado', `Se sumaron +${totalHH} HH (${personas} ${especialidad}) a ${tramo}.`, 'success');
+    }
+
+    // =========================================================================
+    // 6. TAB 3: FABRICACIÓN DE VÁLVULAS NUEVAS
+    // =========================================================================
+    function renderTabValvulas() {
+      const val = getCurrentValve();
+      const totalPartes = val.partes.length;
+      const partesDisponibles = val.partes.filter(p => p.disponible).length;
+      const docsCargadas = val.partes.filter(p => p.docCargada).length;
+      const allPartsAvailable = partesDisponibles === totalPartes;
+      const allDocsReady = docsCargadas === totalPartes;
+      const allPriorHitosOk = val.hitos.slice(0, 6).every(h => h.estado === 'Aprobado');
+
+      const selectorHtml = state.valvulas.map(item => {
+        const active = item.id === val.id;
+        const pOk = item.partes.filter(p => p.disponible).length;
+        const hOk = item.hitos.filter(h => h.estado === 'Aprobado').length;
+        return `
+          <button onclick="selectValve('${item.id}')" class="text-left p-3.5 rounded-xl border transition cursor-pointer ${
+            active
+              ? 'bg-[var(--card)] border-[var(--primary)] ring-2 ring-sky-500/25'
+              : 'bg-[var(--card)] border-[var(--border)] opacity-80 hover:opacity-100'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${active ? 'bg-sky-500/15 text-sky-500 border border-sky-500/30' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${item.id} · ${item.tag}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">${hOk}/7 hitos</span>
+            </div>
+            <div class="text-sm font-semibold text-[var(--foreground)] mt-2">${item.nombre}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">${item.norma} · Partes: ${pOk}/${item.partes.length}</div>
+          </button>
+        `;
+      }).join('');
+
+      const partesRowsHtml = val.partes.map(p => `
+        <tr class="border-t border-[var(--border)]">
+          <td class="py-3 pr-3">
+            <div class="text-xs md:text-sm font-semibold text-[var(--foreground)]">${p.nombre}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${p.specDoc}</div>
+          </td>
+          <td class="py-3 pr-3 text-xs text-[var(--foreground)]">${p.material}</td>
+          <td class="py-3 pr-3 text-xs font-mono text-[var(--muted-foreground)]">${p.colada}</td>
+          <td class="py-3 pr-3">
+            <button onclick="toggleValvePartAvail('${p.id}')" class="px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition ${getStatusBadgeClass(p.disponible ? 'Disponible' : 'Faltante')}">
+              ${p.disponible ? 'Disponible' : 'Faltante'}
+            </button>
+          </td>
+          <td class="py-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="toggleValvePartDoc('${p.id}')" class="px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition ${getStatusBadgeClass(p.docCargada ? 'Cargado' : 'Pendiente')}">
+                ${p.docCargada ? 'Cargado' : 'Pendiente'}
+              </button>
+              ${!p.docCargada ? `
+                <button id="scan-btn-${p.id}" onclick="scanValvePartCert('${p.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                  Escanear Cert. IA
+                </button>
+              ` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      const hitosCardsHtml = val.hitos.map((h, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === 6;
+        const blockedFirst = isFirst && !allPartsAvailable && h.estado !== 'Aprobado';
+        const blockedLast = isLast && (!allPriorHitosOk || !allDocsReady) && h.estado !== 'Aprobado';
+        return `
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold text-[var(--foreground)]">${h.titulo}</span>
+                ${(blockedFirst || blockedLast) ? '<span class="text-xs text-amber-500 font-medium">🔒 Validación activa</span>' : ''}
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">${h.desc}</p>
+              <div class="text-xs font-medium text-sky-500">${h.detalle}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="cycleValveHito('${h.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition ${getStatusBadgeClass(h.estado)}">
+                ${h.estado}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section class="space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base md:text-lg font-bold text-[var(--foreground)]">Fabricación, Despiece y Ensayo de Válvulas Nuevas</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Control de partes antes del armado, coladas, pruebas hidráulicas/neumáticas, FAT ante cliente y Data Book por pieza.</p>
+            </div>
+            <button onclick="openValveDataBookModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Generar Índice Data Book Válvula
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            ${selectorHtml}
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex flex-wrap gap-x-5 gap-y-1.5">
+              <span><strong>TAG:</strong> ${val.tag}</span>
+              <span><strong>N° Serie:</strong> ${val.serie}</span>
+              <span><strong>Cliente:</strong> ${val.cliente}</span>
+              <span><strong>PH Cuerpo:</strong> ${val.presionCuerpo}</span>
+              <span><strong>PH Asiento:</strong> ${val.presionAsiento}</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full font-semibold ${allPartsAvailable && allDocsReady ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-500 border border-amber-500/30'}">
+              Abastecimiento: ${partesDisponibles}/${totalPartes} partes | ${docsCargadas}/${totalPartes} certificados
+            </span>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-[var(--foreground)]">Sección A: Control de Partes, Coladas y Certificados (Previo al Armado)</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Tocá en "Disponible / Faltante" o "Escanear Cert. IA" para simular el ingreso de partes y certificados 3.1.</p>
+              </div>
+              <div class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+                ${allPartsAvailable ? '✅ Todas las partes en taller' : `⚠️ Faltan ${totalPartes - partesDisponibles} parte(s) para armar`}
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="text-xs text-[var(--muted-foreground)]">
+                    <th class="pb-2.5 pr-3 font-semibold">Parte / Componente</th>
+                    <th class="pb-2.5 pr-3 font-semibold">Material / Norma</th>
+                    <th class="pb-2.5 pr-3 font-semibold">Colada / Lote / Serie</th>
+                    <th class="pb-2.5 pr-3 font-semibold">¿En Taller?</th>
+                    <th class="pb-2.5 font-semibold">Documentación / Cert.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${partesRowsHtml}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3.5">
+            <div>
+              <h3 class="text-base font-bold text-[var(--foreground)]">Sección B: Hitos de Armado, Pruebas y Liberación</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Hacé clic en el estado de cada hito para avanzar el flujo hasta la Liberación Final.</p>
+            </div>
+            <div class="space-y-2.5">
+              ${hitosCardsHtml}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function toggleValvePartAvail(partId) {
+      const val = getCurrentValve();
+      const part = val.partes.find(p => p.id === partId);
+      if (!part) return;
+      part.disponible = !part.disponible;
+      renderApp();
+    }
+
+    function toggleValvePartDoc(partId) {
+      const val = getCurrentValve();
+      const part = val.partes.find(p => p.id === partId);
+      if (!part) return;
+      part.docCargada = !part.docCargada;
+      renderApp();
+    }
+
+    function scanValvePartCert(partId) {
+      const btn = document.getElementById(`scan-btn-${partId}`);
+      if (btn) {
+        btn.textContent = 'Leyendo IA...';
+        btn.classList.add('ai-scanning');
+        btn.disabled = true;
+      }
+      setTimeout(() => {
+        const val = getCurrentValve();
+        const part = val.partes.find(p => p.id === partId);
+        if (!part) return;
+        part.docCargada = true;
+        part.disponible = true;
+        renderApp();
+        showToast('Certificado leído con IA', `${part.nombre}: validado ${part.material} (${part.colada}) y vinculado al Data Book de ${val.id}.`, 'success');
+      }, 1100);
+    }
+
+    function cycleValveHito(hitoId) {
+      const val = getCurrentValve();
+      const hito = val.hitos.find(h => h.id === hitoId);
+      if (!hito) return;
+
+      const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(hito.estado) + 1) % STATUS_CYCLE.length];
+
+      if (hitoId === 'vh1' && next === 'Aprobado') {
+        const missingParts = val.partes.filter(p => !p.disponible).map(p => p.nombre);
+        if (missingParts.length > 0) {
+          showToast('Faltan partes en taller', `No se puede aprobar el control inicial: falta ${missingParts.join(', ')} en la Sección A.`, 'warning');
+          return;
+        }
+      }
+
+      if (hitoId === 'vh7' && (next === 'Aprobado' || next === 'En Curso')) {
+        const pendingHitos = val.hitos.slice(0, 6).filter(h => h.estado !== 'Aprobado').map(h => h.titulo);
+        const missingCerts = val.partes.filter(p => !p.docCargada).map(p => p.nombre);
+        if (pendingHitos.length > 0 || missingCerts.length > 0) {
+          const msgParts = [];
+          if (pendingHitos.length > 0) msgParts.push(`<strong>Hitos previos pendientes (${pendingHitos.length}):</strong> ${pendingHitos[0]}${pendingHitos.length > 1 ? ' y otros' : ''}`);
+          if (missingCerts.length > 0) msgParts.push(`<strong>Certificados faltantes (${missingCerts.length}):</strong> ${missingCerts.join(', ')}`);
+          showToast(`Bloqueo de Liberación en ${val.id}`, msgParts.join(' | '), 'warning');
+          return;
+        }
+      }
+
+      hito.estado = next;
+      if (hitoId === 'vh7' && next === 'Aprobado') {
+        showToast(`${val.id} (${val.tag}) Liberada`, 'Válvula aprobada con el 100% de los ensayos y certificados cargados.', 'success');
+      }
+      renderApp();
+    }
+
+    // =========================================================================
+    // 7. TAB 4: REPARACIÓN DE VÁLVULAS CON EVIDENCIA FOTOGRÁFICA (ANTES / DESPUÉS)
+    // =========================================================================
+    function buildRepairSvg(kind, mode, tag, timestamp, label) {
+      const isBefore = mode === 'antes';
+      const bg = isBefore ? '#1a1517' : '#0f1d21';
+      const ringColor = isBefore ? '#f43f5e' : '#10b981';
+      const metalFill = isBefore ? '#64748b' : '#cbd5e1';
+      const metalStroke = isBefore ? '#94a3b8' : '#e2e8f0';
+
+      let shapeSvg = '';
+      if (kind === 'sphere') {
+        shapeSvg = `
+          <circle cx="160" cy="88" r="46" fill="${metalFill}" stroke="${metalStroke}" stroke-width="2.5" />
+          <ellipse cx="160" cy="88" rx="18" ry="44" fill="none" stroke="${isBefore ? '#475569' : '#f8fafc'}" stroke-width="2" />
+          <rect x="148" y="42" width="24" height="92" rx="4" fill="#0f172a" opacity="0.65" />
+          ${isBefore
+            ? `<path d="M128 65 L146 78 M125 74 L144 86 M182 104 L196 95" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round"/>
+               <circle cx="137" cy="76" r="18" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 3"/>
+               <text x="160" y="79" text-anchor="middle" fill="#fecdd3" font-size="12" font-weight="bold">RAYADURA 0.8mm</text>`
+            : `<circle cx="182" cy="68" r="14" fill="none" stroke="#10b981" stroke-width="2"/>
+               <path d="M175 68 L180 73 L190 62" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+               <text x="160" y="92" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="bold">NUEVA · ENP OK</text>`
+          }
+        `;
+      } else if (kind === 'seat') {
+        shapeSvg = `
+          <circle cx="115" cy="88" r="34" fill="none" stroke="${metalFill}" stroke-width="12" />
+          <circle cx="115" cy="88" r="24" fill="none" stroke="${isBefore ? '#fb7185' : '#38bdf8'}" stroke-width="5" />
+          <circle cx="205" cy="88" r="34" fill="none" stroke="${metalFill}" stroke-width="12" />
+          <circle cx="205" cy="88" r="24" fill="none" stroke="${isBefore ? '#fb7185' : '#38bdf8'}" stroke-width="5" />
+          ${isBefore
+            ? `<path d="M100 112 L116 124 M198 62 L214 54" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+               <circle cx="110" cy="116" r="14" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 3"/>`
+            : `<circle cx="160" cy="88" r="14" fill="none" stroke="#10b981" stroke-width="2"/>
+               <path d="M153 88 L158 93 L168 82" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>`
+          }
+        `;
+      } else if (kind === 'stem') {
+        shapeSvg = `
+          <rect x="65" y="72" width="190" height="32" rx="4" fill="${metalFill}" stroke="${metalStroke}" stroke-width="2" />
+          <rect x="110" y="66" width="22" height="44" rx="2" fill="#334155" stroke="${metalStroke}" stroke-width="1.5" />
+          <rect x="180" y="66" width="22" height="44" rx="2" fill="#334155" stroke="${metalStroke}" stroke-width="1.5" />
+          ${isBefore
+            ? `<circle cx="148" cy="88" r="15" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 3"/>
+               <circle cx="144" cy="85" r="2.5" fill="#f43f5e"/><circle cx="152" cy="91" r="2.5" fill="#f43f5e"/>`
+            : `<line x1="80" y1="80" x2="240" y2="80" stroke="#f8fafc" stroke-width="2" opacity="0.6"/>
+               <path d="M142 88 L148 94 L158 82" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>`
+          }
+        `;
+      } else if (kind === 'flange') {
+        shapeSvg = `
+          <circle cx="160" cy="88" r="50" fill="none" stroke="${metalFill}" stroke-width="16" />
+          <circle cx="160" cy="88" r="46" fill="none" stroke="${isBefore ? '#f43f5e' : '#10b981'}" stroke-width="2.5" stroke-dasharray="${isBefore ? '5 4' : 'none'}" />
+          <circle cx="122" cy="54" r="4" fill="#0b1120"/><circle cx="198" cy="54" r="4" fill="#0b1120"/>
+          <circle cx="122" cy="122" r="4" fill="#0b1120"/><circle cx="198" cy="122" r="4" fill="#0b1120"/>
+        `;
+      } else {
+        shapeSvg = `
+          <rect x="92" y="58" width="136" height="58" rx="10" fill="${metalFill}" stroke="${metalStroke}" stroke-width="2" />
+          <rect x="74" y="48" width="18" height="78" rx="3" fill="#475569" stroke="${metalStroke}" stroke-width="2" />
+          <rect x="228" y="48" width="18" height="78" rx="3" fill="#475569" stroke="${metalStroke}" stroke-width="2" />
+          <rect x="142" y="34" width="36" height="24" rx="4" fill="${isBefore ? '#7f1d1d' : '#0284c7'}" stroke="${metalStroke}" stroke-width="2" />
+          <circle cx="160" cy="87" r="18" fill="#0f172a" stroke="${ringColor}" stroke-width="2" />
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 320 176" class="w-full h-44 rounded-xl border border-[var(--border)] select-none" style="background:${bg}">
+          <defs>
+            <pattern id="grid-${kind}-${mode}" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="176" fill="url(#grid-${kind}-${mode})" />
+          ${shapeSvg}
+          <!-- Sello Cámara / Fecha / TAG -->
+          <rect x="8" y="8" width="142" height="22" rx="6" fill="#000000" fill-opacity="0.65" />
+          <text x="16" y="23" fill="${ringColor}" font-size="12" font-weight="700">${isBefore ? 'ANTES · INGRESO' : 'DESPUÉS · OK'} · ${tag}</text>
+          <rect x="8" y="146" width="304" height="22" rx="6" fill="#000000" fill-opacity="0.72" />
+          <text x="16" y="161" fill="#e2e8f0" font-size="12">${label.slice(0, 38)}</text>
+          <text x="304" y="23" text-anchor="end" fill="#94a3b8" font-size="12">${timestamp.slice(0, 10)}</text>
+        </svg>
+      `;
+    }
+
+    function renderTabReparacion() {
+      const rep = getCurrentRepair();
+      const totalPiezas = rep.piezas.length;
+      const countReemplazar = rep.piezas.filter(p => p.accion === 'Reemplazar por Pieza Nueva').length;
+      const countRecuperar = rep.piezas.filter(p => p.accion.includes('Recuperar')).length;
+      const countReutilizar = rep.piezas.filter(p => p.accion.includes('Reutilización')).length;
+      const fotosAntes = rep.piezas.length;
+      const fotosDespues = rep.piezas.filter(p => p.fotoDespuesLista).length;
+
+      const selectorHtml = state.ordenesReparacion.map(item => {
+        const active = item.id === rep.id;
+        const donePhotos = item.piezas.filter(p => p.fotoDespuesLista).length;
+        return `
+          <button onclick="selectRepair('${item.id}')" class="text-left p-3.5 rounded-xl border transition cursor-pointer ${
+            active
+              ? 'bg-[var(--card)] border-[var(--primary)] ring-2 ring-sky-500/25'
+              : 'bg-[var(--card)] border-[var(--border)] opacity-80 hover:opacity-100'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${active ? 'bg-sky-500/15 text-sky-500 border border-sky-500/30' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${item.id} · TAG ${item.tag}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Fotos Después: ${donePhotos}/${item.piezas.length}</span>
+            </div>
+            <div class="text-sm md:text-base font-semibold text-[var(--foreground)] mt-2">${item.equipo}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Cliente: ${item.cliente} · Ingreso: ${item.fechaIngreso}</div>
+          </button>
+        `;
+      }).join('');
+
+      const piezasCardsHtml = rep.piezas.map(p => {
+        const antesVisual = p.imgAntesUrl
+          ? `<div class="relative">
+               <img src="${p.imgAntesUrl}" alt="Foto Antes ${p.nombre}" class="w-full h-44 object-cover rounded-xl border border-[var(--border)]" />
+               <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-xs font-bold bg-black/75 text-rose-400">FOTO REAL · ANTES</span>
+             </div>`
+          : buildRepairSvg(p.svgKind, 'antes', rep.tag, p.fechaAntes, p.etiquetaAntes);
+
+        const despuesVisual = p.fotoDespuesLista
+          ? (p.imgDespuesUrl
+              ? `<div class="relative">
+                   <img src="${p.imgDespuesUrl}" alt="Foto Después ${p.nombre}" class="w-full h-44 object-cover rounded-xl border border-[var(--border)]" />
+                   <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-xs font-bold bg-black/75 text-emerald-400">FOTO REAL · DESPUÉS</span>
+                 </div>`
+              : buildRepairSvg(p.svgKind, 'despues', rep.tag, p.fechaDespues, p.etiquetaDespues))
+          : `<div class="w-full h-44 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--content)] flex flex-col items-center justify-center p-4 text-center gap-2.5">
+               <span class="text-xs font-semibold text-[var(--muted-foreground)]">Pendiente de foto "Cómo Quedó" (Después)</span>
+               <div class="flex flex-wrap justify-center gap-2">
+                 <button onclick="simulateRepairAfterPhoto('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:opacity-90 cursor-pointer">
+                   + Cargar Foto Después (Simulada)
+                 </button>
+               </div>
+             </div>`;
+
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 md:p-5 space-y-4 shadow-sm">
+            <!-- Header Pieza -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base font-bold text-[var(--foreground)]">${p.nombre}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusBadgeClass(p.accion)}">${p.accion}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-semibold text-[var(--muted-foreground)]">Acción:</label>
+                <select onchange="updateRepairAction('${p.id}', this.value)" class="px-3 py-1.5 rounded-xl text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">
+                  <option value="Reemplazar por Pieza Nueva" ${p.accion === 'Reemplazar por Pieza Nueva' ? 'selected' : ''}>Reemplazar por Pieza Nueva</option>
+                  <option value="Recuperar (Mecanizado / Lapeado / ENP)" ${p.accion === 'Recuperar (Mecanizado / Lapeado / ENP)' ? 'selected' : ''}>Recuperar (Mecanizado / Lapeado / ENP)</option>
+                  <option value="Limpieza y Reutilización" ${p.accion === 'Limpieza y Reutilización' ? 'selected' : ''}>Limpieza y Reutilización</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Comparación Fotográfica ANTES vs DESPUÉS -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-rose-500">FOTO ANTES (Estado de Ingreso / Desarme)</span>
+                  <span class="text-[var(--muted-foreground)]">${p.fechaAntes}</span>
+                </div>
+                ${antesVisual}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs text-[var(--muted-foreground)]">${p.etiquetaAntes}</span>
+                  <label class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer shrink-0">
+                    Subir Foto Real (Antes)
+                    <input type="file" accept="image/*" class="hidden" onchange="handleRepairPhotoUpload(event, '${p.id}', 'antes')" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-emerald-500">FOTO DESPUÉS (Pieza Reparada / Nueva / Armado)</span>
+                  <span class="text-[var(--muted-foreground)]">${p.fotoDespuesLista ? p.fechaDespues : 'Sin captura aún'}</span>
+                </div>
+                ${despuesVisual}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs text-[var(--muted-foreground)]">${p.fotoDespuesLista ? p.etiquetaDespues : 'Subí la evidencia una vez armada/reemplazada'}</span>
+                  <label class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer shrink-0">
+                    Subir Foto Real (Después)
+                    <input type="file" accept="image/*" class="hidden" onchange="handleRepairPhotoUpload(event, '${p.id}', 'despues')" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Diagnóstico Editable + Trazabilidad Repuesto -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-1">
+              <div class="md:col-span-7">
+                <label class="block text-xs font-semibold text-[var(--foreground)] mb-1">Diagnóstico Técnico (Por qué se reemplaza / repara)</label>
+                <textarea rows="2" onchange="updateRepairField('${p.id}', 'diagnostico', this.value)" class="w-full px-3 py-2 rounded-xl text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">${p.diagnostico}</textarea>
+              </div>
+              <div class="md:col-span-5">
+                <label class="block text-xs font-semibold text-[var(--foreground)] mb-1">Trazabilidad / Colada Nueva o Procedimiento</label>
+                <input type="text" value="${p.trazabilidad}" onchange="updateRepairField('${p.id}', 'trazabilidad', this.value)" class="w-full px-3 py-2 rounded-xl text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const hitosHtml = rep.hitos.map(h => `
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold text-[var(--foreground)]">${h.titulo}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${h.desc}</div>
+          </div>
+          <button onclick="cycleRepairHito('${h.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer shrink-0 ${getStatusBadgeClass(h.estado)}">
+            ${h.estado}
+          </button>
+        </div>
+      `).join('');
+
+      return `
+        <section class="space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base md:text-lg font-bold text-[var(--foreground)]">Reparación / Overhaul de Válvulas — Evidencia Fotográfica Antes / Después</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Registrá con fotos el estado de ingreso, por qué se reemplaza cada pieza y la foto final de cómo quedó armada.</p>
+            </div>
+            <button onclick="openRepairReportModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer shrink-0 shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Ver Informe Fotográfico Antes / Después para Cliente
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${selectorHtml}
+          </div>
+
+          <!-- Ficha de Motivo de Ingreso -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-1 text-xs">
+            <div class="flex flex-wrap gap-x-5 gap-y-1">
+              <span><strong>TAG:</strong> ${rep.tag}</span>
+              <span><strong>Serie:</strong> ${rep.serie}</span>
+              <span><strong>Ingreso:</strong> ${rep.fechaIngreso}</span>
+              <span><strong>Cliente:</strong> ${rep.cliente}</span>
+            </div>
+            <div class="text-[var(--foreground)] pt-1"><strong>Motivo de Ingreso / Falla reportada:</strong> ${rep.motivoIngreso}</div>
+          </div>
+
+          <!-- KPIs Reparación -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Piezas Relevadas</div>
+              <div class="text-2xl font-bold tabular-nums text-[var(--foreground)] mt-1">${totalPiezas}</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">A Reemplazar</div>
+              <div class="text-2xl font-bold tabular-nums text-rose-500 mt-1">${countReemplazar}</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">A Mecanizar / Recup.</div>
+              <div class="text-2xl font-bold tabular-nums text-amber-500 mt-1">${countRecuperar}</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Limpieza / Reutiliz.</div>
+              <div class="text-2xl font-bold tabular-nums text-sky-500 mt-1">${countReutilizar}</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 col-span-2 sm:col-span-1">
+              <div class="text-xs text-[var(--muted-foreground)]">Fotos Registradas</div>
+              <div class="text-lg font-bold tabular-nums text-[var(--foreground)] mt-1">${fotosAntes} Antes · ${fotosDespues}/${totalPiezas} Desp.</div>
+            </div>
+          </div>
+
+          <!-- Cards de Evidencia Fotográfica por Pieza -->
+          <div class="space-y-4">
+            ${piezasCardsHtml}
+          </div>
+
+          <!-- Hitos de Reparación -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+            <h3 class="text-base font-bold text-[var(--foreground)]">Flujo de Hitos de Reparación (Overhaul)</h3>
+            <div class="space-y-2.5">${hitosHtml}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function updateRepairAction(pieceId, newAction) {
+      const rep = getCurrentRepair();
+      const p = rep.piezas.find(x => x.id === pieceId);
+      if (!p) return;
+      p.accion = newAction;
+      renderApp();
+    }
+
+    function updateRepairField(pieceId, field, value) {
+      const rep = getCurrentRepair();
+      const p = rep.piezas.find(x => x.id === pieceId);
+      if (!p) return;
+      p[field] = value;
+      showToast('Diagnóstico guardado', `Se actualizó el registro técnico de ${p.nombre}.`, 'info');
+    }
+
+    function simulateRepairAfterPhoto(pieceId) {
+      const rep = getCurrentRepair();
+      const p = rep.piezas.find(x => x.id === pieceId);
+      if (!p) return;
+      p.fotoDespuesLista = true;
+      p.fechaDespues = '04/12/2026 15:10';
+      renderApp();
+      showToast('Foto Después registrada', `Evidencia de armado/reparación cargada en ${p.nombre}.`, 'success');
+    }
+
+    function handleRepairPhotoUpload(event, pieceId, side) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const rep = getCurrentRepair();
+        const p = rep.piezas.find(x => x.id === pieceId);
+        if (!p) return;
+        if (side === 'antes') {
+          p.imgAntesUrl = e.target.result;
+          p.fechaAntes = new Date().toLocaleDateString('es-AR') + ' (Archivo real)';
+        } else {
+          p.imgDespuesUrl = e.target.result;
+          p.fotoDespuesLista = true;
+          p.fechaDespues = new Date().toLocaleDateString('es-AR') + ' (Archivo real)';
+        }
+        renderApp();
+        showToast('Foto real cargada', `Se cargó "${file.name}" en ${p.nombre} (${side.toUpperCase()}).`, 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function cycleRepairHito(hitoId) {
+      const rep = getCurrentRepair();
+      const h = rep.hitos.find(x => x.id === hitoId);
+      if (!h) return;
+      const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(h.estado) + 1) % STATUS_CYCLE.length];
+
+      if (hitoId === 'rh5' && next === 'Aprobado') {
+        const missingAfter = rep.piezas.filter(p => !p.fotoDespuesLista).map(p => p.nombre);
+        if (missingAfter.length > 0) {
+          showToast('Faltan fotos "Después"', `Cargá la foto de cómo quedó en: ${missingAfter.join(', ')} antes de aprobar el rearmado.`, 'warning');
+          return;
+        }
+      }
+
+      if (hitoId === 'rh7' && (next === 'Aprobado' || next === 'En Curso')) {
+        const prevPending = rep.hitos.slice(0, 6).filter(x => x.estado !== 'Aprobado').length;
+        if (prevPending > 0) {
+          showToast('Bloqueo de Entrega', `Faltan ${prevPending} hito(s) previo(s) por aprobar antes de emitir el Dossier de Reparación.`, 'warning');
+          return;
+        }
+      }
+
+      h.estado = next;
+      renderApp();
+    }
+
+    function openRepairReportModal() {
+      const rep = getCurrentRepair();
+      const itemsHtml = rep.piezas.map(p => {
+        const antesThumb = p.imgAntesUrl
+          ? `<img src="${p.imgAntesUrl}" class="w-full h-36 object-cover rounded-lg border border-[var(--border)]" />`
+          : buildRepairSvg(p.svgKind, 'antes', rep.tag, p.fechaAntes, p.etiquetaAntes);
+        const despuesThumb = p.fotoDespuesLista
+          ? (p.imgDespuesUrl
+              ? `<img src="${p.imgDespuesUrl}" class="w-full h-36 object-cover rounded-lg border border-[var(--border)]" />`
+              : buildRepairSvg(p.svgKind, 'despues', rep.tag, p.fechaDespues, p.etiquetaDespues))
+          : `<div class="w-full h-36 rounded-lg border border-dashed border-[var(--border)] flex items-center justify-center text-xs text-[var(--muted-foreground)]">Foto Después pendiente</div>`;
+
+        return `
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--foreground)]">${p.nombre}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusBadgeClass(p.accion)}">${p.accion}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <div class="text-xs font-bold text-rose-500 mb-1">ANTES (Ingreso)</div>
+                ${antesThumb}
+              </div>
+              <div>
+                <div class="text-xs font-bold text-emerald-500 mb-1">DESPUÉS (Reparado / Nuevo)</div>
+                ${despuesThumb}
+              </div>
+            </div>
+            <div class="text-xs text-[var(--foreground)]"><strong>Motivo / Hallazgo:</strong> ${p.diagnostico}</div>
+            <div class="text-xs text-sky-500 font-medium"><strong>Trazabilidad aplicada:</strong> ${p.trazabilidad}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('repair-report-modal-panel').innerHTML = `
+        <div class="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-500">${rep.id} · TAG ${rep.tag} · ${rep.cliente}</span>
+            <h3 class="text-lg font-bold text-[var(--foreground)]">Informe Fotográfico Técnico (Antes / Después)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${rep.equipo} — Motivo ingreso: ${rep.motivoIngreso}</p>
+          </div>
+          <button onclick="closeAllModals()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Cerrar ✕</button>
+        </div>
+        <div class="space-y-3.5">${itemsHtml}</div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button onclick="showToast('Dossier Fotográfico exportado', 'Simulación de generación de PDF con firma técnica y comparativa Antes/Después para el cliente.', 'success')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            Exportar Informe Fotográfico PDF (Simulación)
+          </button>
+        </div>
+      `;
+      document.getElementById('repair-report-modal-backdrop').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 8. DRAWER DOCUMENTACIÓN DE TRAMO (PUENTES)
+    // =========================================================================
+    function openDocDrawer(tramoId) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      if (!tramo) return;
+
+      const loadedCount = tramo.documentos.filter(d => d.cargado).length;
+      const docsHtml = tramo.documentos.map(doc => `
+        <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${doc.categoria}</span>
+                <span class="text-sm font-semibold text-[var(--foreground)]">${doc.nombre}</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">${doc.meta}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusBadgeClass(doc.cargado ? 'Cargado' : 'Pendiente')}">
+                ${doc.cargado ? 'Cargado' : 'Pendiente'}
+              </span>
+              ${!doc.cargado ? `
+                <button id="drawer-ai-btn-${doc.id}" onclick="simulateTramoDocUpload('${tramo.id}', '${doc.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                  Cargar PDF / Leer con IA
+                </button>
+              ` : `
+                <button onclick="toggleTramoDoc('${tramo.id}', '${doc.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+                  Quitar
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('doc-drawer-panel').innerHTML = `
+        <div class="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-500">${of.id} · ${tramo.id}</span>
+            <h3 class="text-lg font-bold text-[var(--foreground)]">Documentación y Data Book del Tramo</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${tramo.nombre} (${loadedCount}/${tramo.documentos.length} documentos cargados)</p>
+          </div>
+          <button onclick="closeAllModals()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Cerrar ✕</button>
+        </div>
+        <div class="space-y-3">${docsHtml}</div>
+      `;
+      document.getElementById('doc-drawer-backdrop').classList.remove('hidden');
+    }
+
+    function simulateTramoDocUpload(tramoId, docId) {
+      const btn = document.getElementById(`drawer-ai-btn-${docId}`);
+      if (btn) {
+        btn.textContent = 'Analizando PDF con IA...';
+        btn.classList.add('ai-scanning');
+        btn.disabled = true;
+      }
+      setTimeout(() => {
+        const of = getCurrentOF();
+        const tramo = of.tramos.find(t => t.id === tramoId);
+        const doc = tramo?.documentos.find(d => d.id === docId);
+        if (!doc) return;
+        doc.cargado = true;
+        doc.meta = `Extraído por IA (OCR): Documento validado, colada/resultado conforme · ${new Date().toLocaleDateString('es-AR')}`;
+        openDocDrawer(tramoId);
+        renderApp();
+        showToast('Documento procesado con IA', `"${doc.nombre}" fue verificado y sumado al Data Book de ${tramoId}.`, 'success');
+      }, 1100);
+    }
+
+    function toggleTramoDoc(tramoId, docId) {
+      const of = getCurrentOF();
+      const tramo = of.tramos.find(t => t.id === tramoId);
+      const doc = tramo?.documentos.find(d => d.id === docId);
+      if (!doc) return;
+      doc.cargado = false;
+      doc.meta = 'Pendiente de carga';
+      openDocDrawer(tramoId);
+      renderApp();
+    }
+
+    // =========================================================================
+    // 9. MODAL ASISTENTE IA Y DATA BOOKS CONSOLIDADOS
+    // =========================================================================
+    const AI_SAMPLE_DOCS = [
+      {
+        id: 'sample-rx',
+        filename: 'Informe_RX_10pct_LP_100pct_TR02.pdf',
+        desc: 'Informe de Radiografía 10% + LP 100% — Tramo TR-02',
+        targetType: 'tramo',
+        ofId: 'OF-2026-014',
+        tramoId: 'TR-02',
+        docId: 'd3',
+        extracted: {
+          tipo: 'Informe END (RX 10% + LP 100%)',
+          norma: 'ASME B31.3 Sev. Normal',
+          juntas: 'J-01 (RX) + J-01..J-10 (LP)',
+          resultado: 'APROBADO (0 rechazos)',
+          inspector: 'Nivel II END #4821'
+        }
+      },
+      {
+        id: 'sample-ph',
+        filename: 'Acta_Prueba_Hidraulica_TR02_144bar.pdf',
+        desc: 'Acta y Gráfico Manométrico Prueba Hidráulica — Tramo TR-02',
+        targetType: 'tramo',
+        ofId: 'OF-2026-014',
+        tramoId: 'TR-02',
+        docId: 'd4',
+        extracted: {
+          tipo: 'Acta de Prueba Hidráulica',
+          presion: '144 bar sostenidos 60 min',
+          manometro: 'MAN-04 (Calibrado Vigente)',
+          resultado: 'ESTANCO — Sin caída de presión',
+          inspector: 'Calidad Taller + Cliente'
+        }
+      },
+      {
+        id: 'sample-act',
+        filename: 'Certificado_Actuador_Neumatico_ACT202609.pdf',
+        desc: 'Certificado de Fábrica y Curva de Torque — Actuador VAL-101',
+        targetType: 'valve',
+        valveId: 'VAL-101',
+        partId: 'p8',
+        extracted: {
+          tipo: 'Certificado Actuador Fail-Close',
+          serie: 'ACT-2026-09',
+          piloteo: '5.5 bar aire seco',
+          torqueSalida: '840 Nm (Factor seg. 1.6)',
+          resultado: 'APROBADO'
+        }
+      },
+      {
+        id: 'sample-orings',
+        filename: 'Certificado_Viton_AED_Grafito_LoteOR992.pdf',
+        desc: 'Certificado de Lote y Curado Kit Sellos — VAL-101',
+        targetType: 'valve',
+        valveId: 'VAL-101',
+        partId: 'p6',
+        extracted: {
+          tipo: 'Certificado Elastómero / Fire-Safe',
+          lote: 'Lote OR-992',
+          material: 'Viton AED (Anti-Descompresión Explosiva)',
+          norma: 'ISO 23936-2 / API 6FA',
+          resultado: 'CONFORME'
+        }
+      }
+    ];
+
+    let selectedAiSample = AI_SAMPLE_DOCS[0];
+    let aiProcessedState = false;
+
+    function openAiAssistant() {
+      aiProcessedState = false;
+      renderAiModal();
+      document.getElementById('ai-modal-backdrop').classList.remove('hidden');
+    }
+
+    function renderAiModal() {
+      const sampleButtons = AI_SAMPLE_DOCS.map(s => `
+        <button onclick="selectAiSample('${s.id}')" class="w-full text-left p-3 rounded-xl border transition cursor-pointer ${
+          selectedAiSample.id === s.id
+            ? 'bg-[var(--content)] border-[var(--primary)] ring-2 ring-sky-500/20'
+            : 'bg-[var(--content)] border-[var(--border)] opacity-80 hover:opacity-100'
+        }">
+          <div class="text-xs font-bold text-sky-500">${s.filename}</div>
+          <div class="text-xs text-[var(--foreground)] mt-0.5">${s.desc}</div>
+        </button>
+      `).join('');
+
+      const extractedEntries = Object.entries(selectedAiSample.extracted).map(([k, v]) => `
+        <div class="flex justify-between gap-2 py-1.5 border-b border-[var(--border)] text-xs">
+          <span class="text-[var(--muted-foreground)] capitalize">${k}:</span>
+          <span class="font-semibold text-[var(--foreground)] text-right">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('ai-modal-panel').innerHTML = `
+        <div class="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-500 border border-sky-500/30">Automatización con IA (OCR Técnico)</span>
+            <h3 class="text-lg font-bold text-[var(--foreground)] mt-1">Asistente IA de Lectura y Carga Documental</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Simulá cómo el taller sube un PDF de certificado o ensayo y la IA lee coladas, presiones y resultados para asignarlo sola al Data Book.</p>
+          </div>
+          <button onclick="closeAllModals()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Cerrar ✕</button>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold text-[var(--foreground)]">1. Elegí un documento PDF de muestra para procesar:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${sampleButtons}</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+          ${!aiProcessedState ? `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs text-[var(--muted-foreground)]">
+                Archivo seleccionado: <strong class="text-[var(--foreground)]">${selectedAiSample.filename}</strong>
+              </div>
+              <button id="run-ai-extract-btn" onclick="runAiExtraction()" class="px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer shrink-0">
+                Analizar PDF con IA ahora
+              </button>
+            </div>
+          ` : `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-500">✅ Datos extraídos automáticamente por IA:</span>
+                <span class="text-xs text-[var(--muted-foreground)]">Confianza OCR: 99.2%</span>
+              </div>
+              <div class="space-y-0.5">${extractedEntries}</div>
+              <div class="pt-2 flex justify-end">
+                <button onclick="applyAiExtractionToState()" class="px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-emerald-600 text-white hover:opacity-90 cursor-pointer">
+                  Aplicar y Guardar en Data Book
+                </button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function selectAiSample(id) {
+      selectedAiSample = AI_SAMPLE_DOCS.find(s => s.id === id) || AI_SAMPLE_DOCS[0];
+      aiProcessedState = false;
+      renderAiModal();
+    }
+
+    function runAiExtraction() {
+      const btn = document.getElementById('run-ai-extract-btn');
+      if (btn) {
+        btn.textContent = 'Extrayendo coladas y ensayos...';
+        btn.classList.add('ai-scanning');
+        btn.disabled = true;
+      }
+      setTimeout(() => {
+        aiProcessedState = true;
+        renderAiModal();
+      }, 1000);
+    }
+
+    function applyAiExtractionToState() {
+      const s = selectedAiSample;
+      if (s.targetType === 'tramo') {
+        const of = state.ordenesFabricacion.find(o => o.id === s.ofId);
+        const tramo = of?.tramos.find(t => t.id === s.tramoId);
+        const doc = tramo?.documentos.find(d => d.id === s.docId);
+        if (doc) {
+          doc.cargado = true;
+          doc.meta = `IA OCR (${s.filename}): ${Object.values(s.extracted).join(' · ')}`;
+          state.activeOfId = s.ofId;
+          state.activeTab = 'puentes';
+        }
+      } else if (s.targetType === 'valve') {
+        const val = state.valvulas.find(v => v.id === s.valveId);
+        const part = val?.partes.find(p => p.id === s.partId);
+        if (part) {
+          part.docCargada = true;
+          part.disponible = true;
+          state.activeValveId = s.valveId;
+          state.activeTab = 'valvulas';
+        }
+      }
+      closeAllModals();
+      renderApp();
+      showToast('Data Book actualizado por IA', `Se incorporó ${s.filename} automáticamente en el tablero.`, 'success');
+    }
+
+    function openBridgeDataBookModal() {
+      const of = getCurrentOF();
+      const m = computeOfMetrics(of);
+      const rows = of.tramos.map(t => {
+        const loaded = t.documentos.filter(d => d.cargado).length;
+        const tot = t.documentos.length;
+        const pendingNames = t.documentos.filter(d => !d.cargado).map(d => d.nombre);
+        return `
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--foreground)]">${t.id} — ${t.nombre}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusBadgeClass(loaded === tot ? 'Completo' : 'En Proceso')}">${loaded}/${tot} PDFs</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">
+              ${pendingNames.length === 0 ? 'Carpeta completa lista para compilar.' : `Faltante: ${pendingNames.join(', ')}`}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('databook-modal-panel').innerHTML = `
+        <div class="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-500">${of.id} · ${of.cliente}</span>
+            <h3 class="text-lg font-bold text-[var(--foreground)]">Índice Consolidado de Data Book — ${of.nombre}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Avance documental total: ${m.docsCargados} de ${m.docsTotales} documentos (${m.docsPct}%)</p>
+          </div>
+          <button onclick="closeAllModals()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Cerrar ✕</button>
+        </div>
+        <div class="space-y-2.5">${rows}</div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button onclick="showToast('Compilación simulada', 'En producción, este botón genera un PDF único foliado con marcadores por tramo.', 'info')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            Exportar Data Book PDF (Simulación)
+          </button>
+        </div>
+      `;
+      document.getElementById('databook-modal-backdrop').classList.remove('hidden');
+    }
+
+    function openValveDataBookModal() {
+      const val = getCurrentValve();
+      const certsOk = val.partes.filter(p => p.docCargada).length;
+      const hitosOk = val.hitos.filter(h => h.estado === 'Aprobado').length;
+
+      const chapters = [
+        { cap: 'Cap. 1 — Trazabilidad y Certificados 3.1 de Partes', ok: certsOk === val.partes.length, detail: `${certsOk}/${val.partes.length} certificados verificados` },
+        { cap: 'Cap. 2 — Registro de Armado y Torqueo', ok: val.hitos[1].estado === 'Aprobado', detail: val.hitos[1].estado },
+        { cap: 'Cap. 3 — Acta Prueba Hidráulica (Cuerpo y Asiento)', ok: val.hitos[2].estado === 'Aprobado', detail: `${val.presionCuerpo} · ${val.hitos[2].estado}` },
+        { cap: 'Cap. 4 — Ensayo Cierre Neumático / Actuador', ok: val.hitos[3].estado === 'Aprobado', detail: val.hitos[3].estado },
+        { cap: 'Cap. 5 — Protocolo FAT ante Cliente y Liberación Final', ok: val.hitos[4].estado === 'Aprobado' && val.hitos[6].estado === 'Aprobado', detail: `FAT: ${val.hitos[4].estado} · Lib.: ${val.hitos[6].estado}` }
+      ];
+
+      document.getElementById('databook-modal-panel').innerHTML = `
+        <div class="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-500">${val.id} · TAG ${val.tag} · ${val.serie}</span>
+            <h3 class="text-lg font-bold text-[var(--foreground)]">Índice Data Book de Válvula</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${val.nombre} (${hitosOk}/7 hitos · ${certsOk}/${val.partes.length} certs)</p>
+          </div>
+          <button onclick="closeAllModals()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Cerrar ✕</button>
+        </div>
+        <div class="space-y-2.5">
+          ${chapters.map(c => `
+            <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] flex items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-semibold text-[var(--foreground)]">${c.cap}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${c.detail}</div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusBadgeClass(c.ok ? 'Completo' : 'Pendiente')}">${c.ok ? 'Listo' : 'Pendiente'}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="showToast('Compilación simulada', 'Genera el Data Book completo de la válvula con portada, coladas y protocolos de ensayo.', 'info')" class="px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            Exportar Carpeta Técnica Válvula (Simulación)
+          </button>
+        </div>
+      `;
+      document.getElementById('databook-modal-backdrop').classList.remove('hidden');
+    }
+
+    ['doc-drawer-backdrop', 'end-modal-backdrop', 'ai-modal-backdrop', 'databook-modal-backdrop', 'repair-report-modal-backdrop'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeAllModals();
+      });
+    });
+
+    if (window.__isStandaloneDemo) {
+      const btn = document.getElementById('standalone-theme-btn');
+      if (btn) btn.classList.remove('hidden');
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
